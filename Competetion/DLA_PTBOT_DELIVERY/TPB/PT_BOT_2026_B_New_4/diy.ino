@@ -143,7 +143,7 @@ void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char 
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 575);
+  BB(30, 875);
 }
 void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_point){
   bool switch_can = 0;
@@ -193,7 +193,7 @@ void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_poi
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 575);
+  BB(30, 875);
   SetArm();
 }
 void grabCanRaw(int pick_height, bool switch_lr) {
@@ -214,7 +214,7 @@ void grabCanRaw(int pick_height, bool switch_lr) {
   // setCan1(30);
 
 }
-// Returns true ONLY ONCE per press (ignores holding)
+// Helper function: returns true ONLY ONCE per press (ignores holding)
 bool isPressedOnce(int btn) {
   static int lastStateA = 0;
   static int lastStateB = 0;
@@ -227,13 +227,10 @@ bool isPressedOnce(int btn) {
   int currentState = switchRead(btn);
   bool triggered = false;
 
-  // Trigger only when changing from unpressed (0) to pressed (1)
   if (currentState == 1 && lastState == 0 && (millis() - lastTime > 50)) {
     triggered = true;
     lastTime = millis();
   }
-
-  // Record release time to prevent bounce on release
   if (currentState == 0 && lastState == 1) {
     lastTime = millis();
   }
@@ -241,101 +238,200 @@ bool isPressedOnce(int btn) {
   lastState = currentState;
   return triggered;
 }
+
 void testFF(float speed, float timer, float bonusOffset) {
   int bonus = 0;
+  int lastRun = 0;
+  int baseTimer = (int)timer;
+
+  lcdClear();
+  lcdPrintText(5, 5,   "FF TEST",                    ST77XX_YELLOW);
+  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
+  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
 
   while (1) {
-    // Press A once to run FF and add +25 for the next press
+    // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
     if (isPressedOnce(A)) {
-      beep(100);
-      Serial.print("Running FF(25, ");
-      Serial.print(400 + bonus);
+      int targetTime = baseTimer + bonus;
+
+      lcdPrintText(5, 30, "Run : " + String(targetTime) + "  ", ST77XX_RED);
+      Serial.print("Running FF(");
+      Serial.print((int)speed);
+      Serial.print(", ");
+      Serial.print(targetTime);
       Serial.println(")");
 
-      FF(speed, timer + bonus);
+      beep(100);
+      FF(speed, targetTime);
       motorStop();
 
-      bonus += bonusOffset; // Next press will be +25 more
+      lastRun = targetTime;
+      bonus += (int)bonusOffset;
+
+      // Update screen
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
     }
 
-    // Optional: Press B once to reset bonus back to 0
+    // Press B once: reset bonus back to 0
     if (isPressedOnce(B)) {
       bonus = 0;
       beep(200);
       Serial.println("Reset bonus to 0");
+
+      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
     }
   }
 }
 void testBB(float speed, float timer, float bonusOffset) {
   int bonus = 0;
+  int lastRun = 0;
+  int baseTimer = (int)timer;
+
+  lcdClear();
+  lcdPrintText(5, 5,   "BB TEST",                    ST77XX_YELLOW);
+  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
+  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
 
   while (1) {
-    // Press A once to run FF and add +25 for the next press
+    // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
     if (isPressedOnce(A)) {
-      beep(100);
-      Serial.print("Running FF(25, ");
-      Serial.print(400 + bonus);
+      int targetTime = baseTimer + bonus;
+
+      lcdPrintText(5, 30, "Run : " + String(targetTime) + "  ", ST77XX_RED);
+      Serial.print("Running BB(");
+      Serial.print((int)speed);
+      Serial.print(", ");
+      Serial.print(targetTime);
       Serial.println(")");
 
-      BB(speed, timer + bonus);
+      beep(100);
+      BB(speed, targetTime);
       motorStop();
 
-      bonus += bonusOffset; // Next press will be +25 more
+      lastRun = targetTime;
+      bonus += (int)bonusOffset;
+
+      // Update screen
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
     }
 
-    // Optional: Press B once to reset bonus back to 0
+    // Press B once: reset bonus back to 0
     if (isPressedOnce(B)) {
       bonus = 0;
       beep(200);
       Serial.println("Reset bonus to 0");
+
+      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
     }
   }
 }
 void TSF(float speed, float timer, float bonusOffset) {
   int bonus = 0;
+  int lastRun = 0;
+  int baseTimer = (int)timer;
+
+  lcdClear();
+  lcdPrintText(5, 5,   "SetFront TEST",                    ST77XX_YELLOW);
+  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
+  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
 
   while (1) {
+    // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
     if (isPressedOnce(A)) {
-      beep(100);
-      Serial.print("Running FF(25, ");
-      Serial.print(400 + bonus);
+      int targetTime = baseTimer + bonus;
+
+      lcdPrintText(5, 30, "Run : " + String(targetTime) + "  ", ST77XX_RED);
+      Serial.print("Running SetFront(");
+      Serial.print((int)speed);
+      Serial.print(", ");
+      Serial.print(targetTime);
       Serial.println(")");
 
-      SetFront(speed, timer + bonus);
+      beep(100);
+      SetFront(speed, targetTime);
       motorStop();
 
-      bonus += bonusOffset;
+      lastRun = targetTime;
+      bonus += (int)bonusOffset;
+
+      // Update screen
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
     }
 
-    // Optional: Press B once to reset bonus back to 0
+    // Press B once: reset bonus back to 0
     if (isPressedOnce(B)) {
       bonus = 0;
       beep(200);
       Serial.println("Reset bonus to 0");
+
+      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
     }
   }
 }
 void TSB(float speed, float timer, float bonusOffset) {
   int bonus = 0;
+  int lastRun = 0;
+  int baseTimer = (int)timer;
+
+  lcdClear();
+  lcdPrintText(5, 5,   "SetBack TEST",                    ST77XX_YELLOW);
+  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
+  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
 
   while (1) {
+    // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
     if (isPressedOnce(A)) {
-      beep(100);
-      Serial.print("Running FF(25, ");
-      Serial.print(400 + bonus);
+      int targetTime = baseTimer + bonus;
+
+      lcdPrintText(5, 30, "SetBack : " + String(targetTime) + "  ", ST77XX_RED);
+      Serial.print("Running FF(");
+      Serial.print((int)speed);
+      Serial.print(", ");
+      Serial.print(targetTime);
       Serial.println(")");
 
-      SetBack(speed, timer + bonus);
+      beep(100);
+      SetBack(speed, targetTime);
       motorStop();
 
-      bonus += bonusOffset;
+      lastRun = targetTime;
+      bonus += (int)bonusOffset;
+
+      // Update screen
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
     }
 
-    // Optional: Press B once to reset bonus back to 0
+    // Press B once: reset bonus back to 0
     if (isPressedOnce(B)) {
       bonus = 0;
       beep(200);
       Serial.println("Reset bonus to 0");
+
+      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
     }
   }
 }

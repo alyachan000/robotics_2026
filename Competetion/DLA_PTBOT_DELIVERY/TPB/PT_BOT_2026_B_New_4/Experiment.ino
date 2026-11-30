@@ -6,7 +6,7 @@
 //-----------------------
 // #### Backward (BB) ---------------
 // Chunk || speed || timer
-//   1   ||   40  ||  850
+//   1   ||   40  ||  750 (old val 850)
 //   2   ||   40  ||  -
 //   3   ||   40  ||  -
 //-----------------------
@@ -16,7 +16,15 @@
 //-----------------------
 // #### SetBack (BB)
 // speed || timer
-//   25  ||  515
+//   25  ||  490
+//-----------------------
+// #### Highway (FF)
+// speed || timer
+//   25  ||  2400 (BB filler)
+//-----------------------
+// #### Highway (BB)
+// speed || timer
+//   25  ||  2500
 //-----------------------
 
 
@@ -40,18 +48,22 @@ void Lab_01(){
   // servoWrite(chanal_Gripper_Right, Open_Right);
   // STOP();
 
-  pickCanRehydrated(5, NO_SWITCH_LR);
-  delay(300);
-  STOP();
+  // pickCanRehydrated(5, NO_SWITCH_LR);
+  // delay(300);
+  // STOP();
 
-  placeCan1_J(15,SonarDis, 'l', 'c');
-  placeCan1_J(15,SonarDis, 'l', 'l');
+  // placeCan1_J(15,SonarDis, 'l', 'c');
+  // placeCan1_J(15,SonarDis, 'r', 'r');
 
 
 }
 void Lab_02(){
-  // testBB(40,700,50);
+  // testBB(40,1200,100);
+  // testFF(40,800,100);
   // TSB(25,400,25);
+  // TSF(25,400,25);
+  SetFront(25,400);
+  testBB(40,2400, 100);
 }
 void Lab_03(){
   // SetBack(25,515, 'L');

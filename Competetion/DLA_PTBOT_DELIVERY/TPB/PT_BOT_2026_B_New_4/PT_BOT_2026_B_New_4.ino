@@ -87,6 +87,7 @@ void setup() {
   setupColorSensor();
   // setupDistanc2eSensor();
   setupServo();
+  lift(2);
   // SetArm();
   // swingGripper(char gripper, int degree);
 
