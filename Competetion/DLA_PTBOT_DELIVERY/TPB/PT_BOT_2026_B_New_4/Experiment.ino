@@ -55,6 +55,39 @@ void Lab_01(){
   // placeCan1_J(15,SonarDis, 'l', 'c');
   // placeCan1_J(15,SonarDis, 'r', 'r');
 
+  SetBack(25,450,'L');
+  pickCanRehydrated(5, NO_SWITCH_LR);
+  spinDegree(90);
+  FF(40,800);
+  SetFront(25,400, 'L');
+  // spinDegree(-90);
+  // SetFront(25,400);
+  placeCan2_J(5,SonarDis);
+  spinDegree(90);
+  BB(40,750);
+  SetBack(25,400,'R');
+  FF(40,700);
+  pickCanRehydrated(0, NO_SWITCH_LR);
+
+  STOP();
+  spinDegree(-90);
+  placeCan2_J(15, SonarDis);
+  SetBack(25,490, 'L');
+  FF(40,800);
+  spinDegree(90);
+  FF(40,1250);
+  spinDegree(90);
+  pickCanRehydrated(0, NO_SWITCH_LR);
+  BB(40,750);
+  SetBack(25,465,'L');
+  // pickCanRehydrated(5,NO_SWITCH_LR);
+  // // SetBack(25,465,'L');
+  // // FF(40,800);
+  // spinDegree(90);
+  // SetBack(25,490,'L');
+  // placeCan2_J(10,SonarDis);
+  
+
 
 }
 void Lab_02(){
@@ -62,8 +95,8 @@ void Lab_02(){
   // testFF(40,800,100);
   // TSB(25,400,25);
   // TSF(25,400,25);
-  SetFront(25,400);
-  testBB(40,2400, 100);
+  // SetFront(25,400);
+  // testBB(40,2400, 100);
 }
 void Lab_03(){
   // SetBack(25,515, 'L');

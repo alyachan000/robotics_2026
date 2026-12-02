@@ -31,6 +31,7 @@ void drop_b(int open){  // กางแขน คู่
   servoOpenLeft();
   servoOpenRight();
 }
+
 void setCan1(int open) {
   lift(0);
   delay(150);
@@ -143,7 +144,7 @@ void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char 
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 875);
+  BB(30, 575); // some section may need + 300 offset
 }
 void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_point){
   bool switch_can = 0;
@@ -193,9 +194,39 @@ void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_poi
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 875);
+  BB(30, 575); // some section may need + 300 offset
   SetArm();
 }
+void placeCan2_J(int drop_height, int distance){
+  bool switch_can = 0;
+  servoWrite(chanal_Gripper_Left, Close_Left);
+  servoWrite(chanal_Gripper_Right, Close_Right);
+  if (drop_height != 15) {
+    lift(drop_height + 3);
+  } else {
+    lift(drop_height + 5);
+  }
+  if (drop_height >= 15) {
+    moveToCan15(distance);
+  } else {
+    moveToCan(distance);
+  }
+  servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  servoWrite(chanal_Gripper_Right, Open_Right - 15);
+  // FF(10, MoveTimerPlace);
+  motorStop();
+  lift(drop_height + 0.7);
+  delay(300);
+  delay(200);
+  BB(30, 500);
+  lift(2);
+  servoWrite(chanal_Swing_Left, Swing_Left);
+  servoWrite(chanal_Swing_Right, Swing_Right);
+  vTaskSuspend(switchGripperTaskHandle);
+  BB(30, 575); // some section may need + 300 offset
+  SetArm();
+}
+
 void grabCanRaw(int pick_height, bool switch_lr) {
   servoWrite(chanal_Gripper_Left, Open_Left);
   servoWrite(chanal_Gripper_Right, Open_Right);
@@ -288,6 +319,7 @@ void testFF(float speed, float timer, float bonusOffset) {
     }
   }
 }
+
 void testBB(float speed, float timer, float bonusOffset) {
   int bonus = 0;
   int lastRun = 0;
