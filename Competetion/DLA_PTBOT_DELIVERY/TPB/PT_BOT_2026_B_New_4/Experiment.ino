@@ -1,6 +1,6 @@
 // #### Foward (FF) ------------------
 // Chunk || speed || timer
-//   1   ||   40  ||  800
+//   1   ||   40  ||  800 (+ 75 on can implementation)
 //   2   ||   40  ||  1400
 //   3   ||   40  ||  1900
 //-----------------------
@@ -12,7 +12,7 @@
 //-----------------------
 // #### SetFront (FF)
 // speed || timer
-//   25  ||  400
+//   25  ||  400 (+ 125 on can implementation pre-highway)
 //-----------------------
 // #### SetBack (BB)
 // speed || timer
@@ -24,7 +24,7 @@
 //-----------------------
 // #### Highway (BB)
 // speed || timer
-//   25  ||  2500
+//   25  ||  2400
 //-----------------------
 
 
@@ -55,37 +55,53 @@ void Lab_01(){
   // placeCan1_J(15,SonarDis, 'l', 'c');
   // placeCan1_J(15,SonarDis, 'r', 'r');
 
-  SetBack(25,450,'L');
-  pickCanRehydrated(5, NO_SWITCH_LR);
-  spinDegree(90);
-  FF(40,800);
-  SetFront(25,400, 'L');
-  // spinDegree(-90);
-  // SetFront(25,400);
-  placeCan2_J(5,SonarDis);
-  spinDegree(90);
-  BB(40,750);
-  SetBack(25,400,'R');
-  FF(40,700);
-  pickCanRehydrated(0, NO_SWITCH_LR);
+  // SetBack(25,450,'L');
+  // pickCanRehydrated(5, NO_SWITCH_LR);
+  // spinDegree(90);
+  // FF(40,800);
+  // SetFront(25,400, 'L');
+  // // spinDegree(-90);
+  // // SetFront(25,400);
+  // placeCan2_J(5,SonarDis);
+  // spinDegree(90);
+  // BB(40,750);
+  // SetBack(25,400,'R');
+  // FF(40,700);
+  // pickCanRehydrated(0, NO_SWITCH_LR);
 
-  STOP();
-  spinDegree(-90);
-  placeCan2_J(15, SonarDis);
-  SetBack(25,490, 'L');
-  FF(40,800);
-  spinDegree(90);
-  FF(40,1250);
-  spinDegree(90);
-  pickCanRehydrated(0, NO_SWITCH_LR);
-  BB(40,750);
-  SetBack(25,465,'L');
+  // STOP();
+  // spinDegree(-90);
+  // placeCan2_J(15, SonarDis);
+  // SetBack(25,490, 'L');
+  // FF(40,800);
+  // spinDegree(90);
+  // FF(40,1250);
+  // spinDegree(90);
+  // pickCanRehydrated(0, NO_SWITCH_LR);
+  // BB(40,750);
+  // SetBack(25,465,'L');
   // pickCanRehydrated(5,NO_SWITCH_LR);
   // // SetBack(25,465,'L');
   // // FF(40,800);
   // spinDegree(90);
   // SetBack(25,490,'L');
   // placeCan2_J(10,SonarDis);
+
+
+  SetBack(25,490);
+  FF(40,800);
+  SetFront(25,400,'L');
+  pickCanRehydrated(0,NO_SWITCH_LR);
+  spinDegree(90);
+  BB(40,750);
+  SetBack(25,500,'L');
+  placeCan1_J(5,SonarDis, 'l', 'c');
+  spinDegree(90);
+  SetBack(25,465,'R');
+  FF(40,800 + 50);
+  placeCan1_J(15,SonarDis, 'r', 'c');
+
+
   
 
 
@@ -97,6 +113,42 @@ void Lab_02(){
   // TSF(25,400,25);
   // SetFront(25,400);
   // testBB(40,2400, 100);
+
+  // SetBack(25,490,'L');
+  // pickCanRehydrated(5,NO_SWITCH_LR);
+  // spinDegree(90);
+  // FF(40,800);
+  // spinDegree(90);
+  // SetFront(25,400,'L');
+  // placeCan1_J(10, SonarDis, 'r', 'c');
+  // spinDegree(-90);
+  // BB(40,1250);
+  // SetBack(25,490,'R');
+  // FF(40,800);
+  // placeCan1_J(15,SonarDis, 'l', 'c');
+
+  // SetBack(25,490,'L');
+  // pickCanRehydrated(5,NO_SWITCH_LR);
+  // SetBack(25,490,'L');
+  // FF(40,800 + 75);
+  // placeCan1_J(5,SonarDis,'r', 'c');
+  // SetBack(25,490,'R');
+  // FF(40,1400);
+  // SetBack(25,490,'R');
+  // placeCan1_J(10,SonarDis,'l','l');
+
+  SetBack(25,515,'L');
+  pickCanRehydrated(5,NO_SWITCH_LR);
+  SetBack(25,515,'L');
+  FF(40,800 + 50);
+  placeCan1_J(5,SonarDis,'r','r');
+  SetBack(25,515,'R');
+  FF(40,1400);
+  SetBack(25,515,'R');
+  placeCan1_J(10,SonarDis,'l','c');
+
+  
+
 }
 void Lab_03(){
   // SetBack(25,515, 'L');
@@ -105,6 +157,21 @@ void Lab_03(){
   // FF(40,800);
   // placeCan1Rehydrated(5,SonarDis,'l', 'c');
   // placeCan1Rehydrated(10,SonarDis, 'r', 'c');
+  BB(40,750);
+  SetBack(25,465,'L');
+  pickCanRehydrated(5,NO_SWITCH_LR);
+  spinDegree(90);
+  FF(40,800 + 50);
+  spinDegree(-90);
+  SetBack(25,505,'R');
+  placeCan1_J(10,SonarDis,'r','r');
+  spinDegree(90);
+  FF(40,1400);
+  SetFrontWall(25,400);
+  spinDegree(-90);
+  FF(40,800 + 50);
+  placeCan1_J(15,SonarDis,'l','l');
+
   
 }
 void Lab_04(){

@@ -142,10 +142,10 @@ void setup() {
   // KeepArm();
   STOP();
   KeepArm();
-  Experiment();
+  // Experiment();
   // Operation();
   // set_close_open();
-  // testCanImpl();
+  testCanImpl();
 
 
   

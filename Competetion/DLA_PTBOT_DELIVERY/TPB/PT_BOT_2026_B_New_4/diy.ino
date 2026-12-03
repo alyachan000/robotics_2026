@@ -143,6 +143,7 @@ void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char 
   lift(3);
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
+  // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
   BB(30, 575); // some section may need + 300 offset
 }
@@ -151,9 +152,9 @@ void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_poi
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
   if (drop_height != 15) {
-    lift(drop_height + 3);
+    lift(drop_height + 2.5);
   } else {
-    lift(drop_height + 5);
+    lift(drop_height + 3);
   }
   if (from_gripper == 'l' && drop_point == 'l') {
     swingGripper('l', Swing_Left + switch_degree - 20);
@@ -193,6 +194,13 @@ void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_poi
   lift(2);
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
+  if (from_gripper == 'l') {
+    servoWrite(chanal_Gripper_Left, Open_Left);
+  }
+  if (from_gripper == 'r') {
+    servoWrite(chanal_Gripper_Right, Open_Right);
+  }
+  // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
   BB(30, 575); // some section may need + 300 offset
   SetArm();
@@ -202,9 +210,9 @@ void placeCan2_J(int drop_height, int distance){
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
   if (drop_height != 15) {
-    lift(drop_height + 3);
+    lift(drop_height + 2.5);
   } else {
-    lift(drop_height + 5);
+    lift(drop_height + 3);
   }
   if (drop_height >= 15) {
     moveToCan15(distance);
@@ -220,8 +228,9 @@ void placeCan2_J(int drop_height, int distance){
   delay(200);
   BB(30, 500);
   lift(2);
-  servoWrite(chanal_Swing_Left, Swing_Left);
-  servoWrite(chanal_Swing_Right, Swing_Right);
+  // servoWrite(chanal_Swing_Left, Swing_Left);
+  // servoWrite(chanal_Swing_Right, Swing_Right);
+  setupServo();
   vTaskSuspend(switchGripperTaskHandle);
   BB(30, 575); // some section may need + 300 offset
   SetArm();
@@ -492,15 +501,15 @@ void testCanImpl(){
   // STOP();drop_b(18);
   // STOP();lift(0);
 
-  SetBack(25, 400);
-  spinDegree(-90);
+  // SetBack(25, 400);
+  // spinDegree(-90);
 
-  pickCanRehydrated(5, NO_SWITCH_LR);STOP(); // Test 5 cm height
+  // pickCanRehydrated(5, NO_SWITCH_LR);STOP(); // Test 5 cm height
   // STOP();pickCanRehydrated(5, SWITCH_LR);STOP();
   // pickCanRehydrated(0, NO_SWITCH_LR);STOP(); // Test Ground height
   // pickCanRehydrated(0, SWITCH_LR);
-  placeCan1Rehydrated(5, SonarDis, 'l', 'l');
-  placeCan1Rehydrated(10, SonarDis, 'r', 'c');
+  // placeCan1Rehydrated(5, SonarDis, 'l', 'l');
+  // placeCan1Rehydrated(10, SonarDis, 'r', 'c');
   
 
 //---
