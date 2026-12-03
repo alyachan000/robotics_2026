@@ -2,6 +2,7 @@
 #include <ESP32Encoder.h>
 #include <SoftI2C.h>
 #include <Preferences.h>
+#include "Class.h"
 
 #define NO_SWITCH_LR 0
 #define SWITCH_LR 1
@@ -76,6 +77,10 @@ char CanR[3]={'u','u','u'};
 bool autoplace= false;
 bool PlaceBoth= false; //Set to 'true' if you want to place both cans
 
+void pickCanRehydrated(int pick_height, bool switch_lr = 0);
+void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance = SonarDis);
+void placeCan2_J(int drop_height, int distance = SonarDis);
+
 void setup() {
   initialize();
   Serial.begin(115200);
@@ -145,7 +150,10 @@ void setup() {
   // Experiment();
   // Operation();
   // set_close_open();
-  testCanImpl();
+  // testCanImpl();
+  // set_Alya.Front(400,'L');
+  // test2();
+  set_Alya.Front(400,'L');
 
 
   

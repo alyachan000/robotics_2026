@@ -1,3 +1,42 @@
+// class SetClass {
+//   public:
+//     void Front(float timer){
+//       SetFront(25);
+//       delay(10);
+//       BB(25,timer);
+//       delay(delayALL);
+//     }
+//     void Front(float timer, char direction){
+//       Front(timer);
+//       if (direction == 'L' || direction == 'l'){
+//         spinDegree(-90);
+//       }
+//       if (direction == 'R' || direction == 'r'){
+//         spinDegree(90);
+//       }
+//       delay(delayALL);
+//     }
+//     void Back(float timer){
+//       SetBack(25);
+//       delay(10);
+//       FF(25,timer);
+//       delay(delayALL);
+//     }
+//     void Back(float timer, char direction){
+//       Back(timer);
+//       if (direction == 'L' || direction == 'l'){
+//         spinDegree(-90);
+//       }
+//       if (direction == 'R' || direction == 'r'){
+//         spinDegree(90);
+//       }
+//       delay(delayALL);
+//     }
+// };
+
+
+// SetClass set_Alya;
+
 void PickCan(int pick_height){ // ระยะแท่น 5 10 15 
   servoWrite(chanal_Swing_Left, Swing_Left - 3);
   servoWrite(chanal_Swing_Right, Swing_Right - 3);
@@ -48,6 +87,25 @@ void setCan1(int open) {
   lift(3);
   delay(150);
 }
+void setCanRehydrated(int open) {
+  lift(0);
+  delay(150);
+  // servoWrite(chanal_Gripper_Left, Open_Left);
+  // servoWrite(chanal_Gripper_Right, Open_Right);
+  for (int i = Close_Left; i >= Close_Left - open; i--) {servoWrite(chanal_Gripper_Left, i); delay(1);}
+  for (int i = Close_Right; i >= Close_Right - open; i--) {servoWrite(chanal_Gripper_Right, i); delay(1);}
+
+  // servoWrite(chanal_Gripper_Left, Close_Left - open); //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
+  // servoWrite(chanal_Gripper_Right, Close_Right - open);
+  delay(1000);
+  FF(10);delay(200); motorStop();
+  lift(0);
+  servoWrite(chanal_Gripper_Left, Close_Left);
+  servoWrite(chanal_Gripper_Right, Close_Right);
+  delay(150);
+  lift(3);
+  delay(150);
+}
 
 void set_close_open(){
   STOP();servoCloseLeft();
@@ -55,13 +113,29 @@ void set_close_open(){
   STOP();servoCloseRight();
   STOP();servoOpenRight();
 }
-
+void releaseCan(char gripperSide){
+  if (gripperSide == 'L' || gripperSide == 'l'){
+    for(int i = Close_Left; i >= Open_Left - 15; i--){servoWrite(chanal_Gripper_Left, i); delay(5);}
+    delay(delayALL);
+  }
+  else if(gripperSide == 'R' || gripperSide == 'r'){
+    for(int i = Close_Right; i >= Open_Right - 15; i--){servoWrite(chanal_Gripper_Right, i); delay(5);}
+    delay(delayALL);
+  }
+  else if(gripperSide == 'A' || gripperSide == 'a'){
+    for(int i = Close_Left; i >= Open_Left - 15; i--){servoWrite(chanal_Gripper_Left, i); delay(3);}
+    for(int i = Close_Right; i >= Open_Right - 15; i--){servoWrite(chanal_Gripper_Right, i); delay(3);}
+    delay(delayALL);
+  }
+}
 void pickCanRehydrated(int pick_height, bool switch_lr) {
+  bool useTimer = 1;
   servoWrite(chanal_Gripper_Left, Open_Left);
   servoWrite(chanal_Gripper_Right, Open_Right);
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
+  else if (pick_height != 0 && useTimer) {moveToCanTime(1250);}
   else moveToCan0(CanZeroDistance);
   if (pick_height != 0) {lift(pick_height - 5);}
   delay(100);
@@ -99,7 +173,8 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
 
-  setCan1(30);
+  // setCan1(30);
+  setCanRehydrated(30);
 
   BB(30,575);
 }
@@ -147,7 +222,7 @@ void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char 
   vTaskSuspend(switchGripperTaskHandle);
   BB(30, 575); // some section may need + 300 offset
 }
-void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_point){
+void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance){
   bool switch_can = 0;
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -179,15 +254,18 @@ void placeCan1_J(int drop_height, int distance, char from_gripper, char drop_poi
   } else {
     moveToCan(distance);
   }
-  if (from_gripper == 'l') {
-    servoWrite(chanal_Gripper_Left, Open_Left - 15);
-  }
-  if (from_gripper == 'r') {
-    servoWrite(chanal_Gripper_Right, Open_Right - 15);
-  }
+
+
   // FF(10, MoveTimerPlace);
-  motorStop();
+  motorStop();//  delay(delayALL);
+  // if (from_gripper == 'l') {
+  //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  // }
+  // if (from_gripper == 'r') {
+  //   servoWrite(chanal_Gripper_Right, Open_Right - 15);
+  // }
   lift(drop_height + 0.7);
+  releaseCan(from_gripper);
   delay(300);
   delay(200);
   BB(30, 500);
@@ -219,11 +297,13 @@ void placeCan2_J(int drop_height, int distance){
   } else {
     moveToCan(distance);
   }
-  servoWrite(chanal_Gripper_Left, Open_Left - 15);
-  servoWrite(chanal_Gripper_Right, Open_Right - 15);
+
   // FF(10, MoveTimerPlace);
-  motorStop();
+  motorStop(); //delay(delayALL);
+  // servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  // servoWrite(chanal_Gripper_Right, Open_Right - 15);
   lift(drop_height + 0.7);
+  releaseCan('A');
   delay(300);
   delay(200);
   BB(30, 500);
@@ -510,18 +590,54 @@ void testCanImpl(){
   // pickCanRehydrated(0, SWITCH_LR);
   // placeCan1Rehydrated(5, SonarDis, 'l', 'l');
   // placeCan1Rehydrated(10, SonarDis, 'r', 'c');
+  // pickCanRehydrated(5,NO_SWITCH_LR);
+  // STOP();
+  // placeCan2_J(15,SonarDis);
+  // pickCanRehydrated(5, NO_SWITCH_LR);
   
 
 //---
 //--- Green
-  // servoCloseLeft();
-  // servoCloseRight();
-  // delay(500);
-  // lift(5);
-  // STOP();
-  // lift(0);
-  // servoOpenLeft();
-  // servoOpenRight();
-//---
+  SetBack(25,450,'L');
+  pickCanRehydrated(0);
+  spinDegree(90);
+  FF(40,800);
+  // SetFront(25,400,'L'); // temporary remove due to environment
+  spinDegree(-90); // temporary filler
+  // placeCan2_J(5);
+  placeCan1_J(5,'r','c');
+  placeCan1_J(5,'l','l');
+  STOP();
+  
+//--- Yellow
+  SetBack(25,490,'R');
+  BB(40,750);
+  SetBack(25,450,'L');
+  pickCanRehydrated(5);
+  spinDegree(90);
+  FF(40,800);
+  // SetFront(25,400,'L'); // temporary remove due to environment
+  spinDegree(-90); // temporary filler
+  // placeCan2_J(10);
+  placeCan1_J(10,'l', 'c');
+  placeCan1_J(10,'r','r');
+  STOP();
 
+//--- Red
+  SetBack(25,490,'R');
+  BB(40,750);
+  SetBack(25,450,'L');
+  pickCanRehydrated(5);
+  spinDegree(90);
+  FF(40,800);
+  // SetFront(25,400,'L'); // temporary remove due to environment
+  spinDegree(-90); // temporary filler
+  // placeCan2_J(15);
+  placeCan1_J(15,'l','c');
+  placeCan1_J(15,'r','r');
+
+}
+
+void test2(){
+  set_Alya.Front(400,'L');
 }
