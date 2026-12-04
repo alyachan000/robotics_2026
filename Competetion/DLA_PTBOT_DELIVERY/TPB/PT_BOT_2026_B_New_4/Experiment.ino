@@ -95,11 +95,11 @@ void Lab_01(){
   spinDegree(90);
   BB(40,750);
   SetBack(25,500,'L');
-  placeCan1_J(5,SonarDis, 'l', 'c');
+  placeCan1_J(5,'l', 'c');
   spinDegree(90);
   SetBack(25,465,'R');
   FF(40,800 + 50);
-  placeCan1_J(15,SonarDis, 'r', 'c');
+  placeCan1_J(15,'r', 'c');
 
 
   
@@ -139,13 +139,13 @@ void Lab_02(){
 
   SetBack(25,515,'L');
   pickCanRehydrated(5,NO_SWITCH_LR);
-  SetBack(25,515,'L');
+  SetBack(25,450,'L');
   FF(40,800 + 50);
-  placeCan1_J(5,SonarDis,'r','r');
+  placeCan1_J(5,'r','r');
   SetBack(25,515,'R');
   FF(40,1400);
   SetBack(25,515,'R');
-  placeCan1_J(10,SonarDis,'l','c');
+  placeCan1_J(10,'l','c');
 
   
 
@@ -164,13 +164,15 @@ void Lab_03(){
   FF(40,800 + 50);
   spinDegree(-90);
   SetBack(25,505,'R');
-  placeCan1_J(10,SonarDis,'r','r');
+  placeCan1_J(10,'r','r');
   spinDegree(90);
   FF(40,1400);
   SetFrontWall(25,400);
   spinDegree(-90);
   FF(40,800 + 50);
-  placeCan1_J(15,SonarDis,'l','l');
+  placeCan1_J(15,'l','l');
+  movements_Alya.FowardChunkAt40Speed(1);
+  movements_Alya.FowardChunkAt40Speed(1,'L');
 
   
 }

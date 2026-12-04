@@ -81,6 +81,9 @@ void pickCanRehydrated(int pick_height, bool switch_lr = 0);
 void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance = SonarDis);
 void placeCan2_J(int drop_height, int distance = SonarDis);
 
+SetClass Set;
+Movements Movements;
+
 void setup() {
   initialize();
   Serial.begin(115200);
@@ -147,13 +150,16 @@ void setup() {
   // KeepArm();
   STOP();
   KeepArm();
-  // Experiment();
+  Experiment();
+  Movements.FowardChunkAt40Speed(1);
+  Set.Front(400);
+  
   // Operation();
   // set_close_open();
   // testCanImpl();
   // set_Alya.Front(400,'L');
   // test2();
-  set_Alya.Front(400,'L');
+  // set_Alya.Front(400,'L');
 
 
   
