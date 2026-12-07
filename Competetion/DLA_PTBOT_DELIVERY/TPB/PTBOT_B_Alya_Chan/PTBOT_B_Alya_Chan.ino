@@ -162,12 +162,12 @@ void setup() {
   // servoWrite(chanal_Swing_Right, swing_current_degree[1]);
 
   KeepArm();
-  Experiment();
+  // Experiment();
   // pickCanRehydrated(5);
   // Movements.FowardChunkAt40Speed(1);
   
   
-  // Operation();
+  Operation();
   // set_close_open();
   // testCanImpl();
   // set_Alya.Front(400,'L');

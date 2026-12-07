@@ -38,11 +38,12 @@
 // SetClass set_Alya;
 
 void stabilizeArm(){
-  swing_current_degree[0] = Swing_Left - 20;
-  swing_current_degree[1] = Swing_Right - 20;
+  swing_current_degree[0] = Swing_Left - 22;
+  swing_current_degree[1] = Swing_Right - 22;
 
   servoWrite(chanal_Swing_Left, swing_current_degree[0]);
   servoWrite(chanal_Swing_Right, swing_current_degree[1]);
+  
 }
 void tightenGripper(){
   for(int i = Open_Left; i <= Close_Left + 30; i++){servoWrite(chanal_Gripper_Left, i); delay(2);}
@@ -299,9 +300,9 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
   if (drop_height != 15) {
-    lift(drop_height + 2.5);
-  } else {
     lift(drop_height + 3);
+  } else {
+    lift(drop_height + 3.5);
   }
   if (from_gripper == 'l' && drop_point == 'l') {
     swingGripper('l', Swing_Left + switch_degree - 20);
@@ -353,6 +354,67 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
   BB(30, 525); // some section may need + 300 offset
+  SetArm();
+}
+void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, float offset){
+  bool switch_can = 0;
+  servoWrite(chanal_Gripper_Left, Close_Left);
+  servoWrite(chanal_Gripper_Right, Close_Right);
+  if (drop_height != 15) {
+    lift(drop_height + 3);
+  } else {
+    lift(drop_height + 3.5);
+  }
+  if (from_gripper == 'l' && drop_point == 'l') {
+    swingGripper('l', Swing_Left + switch_degree - 20);
+    swingGripper('r', Swing_Right + 90);
+  } else if (from_gripper == 'l' && drop_point == 'c') {
+    swingGripper('l', Swing_Left - (switch_degree + 10));
+    swingGripper('r', Swing_Right + 90);
+  } else if (from_gripper == 'r' && drop_point == 'r') {
+    swingGripper('l', Swing_Left + 90);
+    swingGripper('r', Swing_Right + switch_degree - 20);  //-10
+  } else if (from_gripper == 'r' && drop_point == 'c') {
+    swingGripper('l', Swing_Left + 90);
+    swingGripper('r', Swing_Right - (switch_degree + 10));  //+10
+  } else {
+    vTaskResume(switchGripperTaskHandle);
+    delay(10);
+    switchGripper(from_gripper, drop_point);
+    switch_can = 1;
+  }
+  if (drop_height >= 15) {
+    moveToCan15(SonarDis);
+  } else {
+    moveToCan(SonarDis);
+  }
+
+
+  // FF(10, MoveTimerPlace);
+  motorStop();//  delay(delayALL);
+  // if (from_gripper == 'l') {
+  //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  // }
+  // if (from_gripper == 'r') {
+  //   servoWrite(chanal_Gripper_Right, Open_Right - 15);
+  // }
+  lift(drop_height + 0.7);
+  releaseCan(from_gripper);
+  delay(300);
+  delay(200);
+  BB(30, 500);
+  lift(2);
+  servoWrite(chanal_Swing_Left, Swing_Left);
+  servoWrite(chanal_Swing_Right, Swing_Right);
+  if (from_gripper == 'l') {
+    servoWrite(chanal_Gripper_Left, Open_Left);
+  }
+  if (from_gripper == 'r') {
+    servoWrite(chanal_Gripper_Right, Open_Right);
+  }
+  // setupServo();
+  vTaskSuspend(switchGripperTaskHandle);
+  BB(30, 525 + offset); // some section may need + 300 offset
   SetArm();
 }
 void placeCan2_J(int drop_height, int distance){
