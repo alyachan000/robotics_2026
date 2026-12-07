@@ -81,7 +81,7 @@ void pickCanRehydrated(int pick_height, bool switch_lr = 0);
 void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance = SonarDis);
 void placeCan2_J(int drop_height, int distance = SonarDis);
 
-SetClass Set;
+
 Movements Movements;
 
 void setup() {
@@ -133,10 +133,10 @@ void setup() {
   
   current_degree = 0;
   // SetArm();
-  lift(0);
+
   delay(150);
   
-  delay(700);
+  // delay(700);
   // servoWrite(chanal_Gripper_Left, 30); 
 
   // servoCloseRight();
@@ -149,10 +149,22 @@ void setup() {
 
   // KeepArm();
   STOP();
+
+  // servoWrite(chanal_Gripper_Left, Close_Left);
+  // STOP();
+  // servoWrite(chanal_Gripper_Right, Close_Right);
+
+  // STOP();
+  // swing_current_degree[0] = Swing_Left - 20;
+  // swing_current_degree[1] = Swing_Right - 20;
+
+  // servoWrite(chanal_Swing_Left, swing_current_degree[0]);
+  // servoWrite(chanal_Swing_Right, swing_current_degree[1]);
+
   KeepArm();
   Experiment();
-  Movements.FowardChunkAt40Speed(1);
-  Set.Front(400);
+  // pickCanRehydrated(5);
+  // Movements.FowardChunkAt40Speed(1);
   
   
   // Operation();

@@ -3,7 +3,6 @@
 
 #include <Arduino.h>
 
-// 1. Tell SetClass.h that these functions/variables exist in your main .ino tabs
 extern long delayALL;
 void SetFront(int speed);
 void SetBack(int speed);
@@ -12,41 +11,10 @@ void BB(int speed, float timer, char direction);
 void FF(int speed, float timer);
 void FF(int speed, float timer, char direction);
 void spinDegree(int degree);
+void SetWall();
+void lift(int position);
+void SetArm();
 
-// 2. Write your entire class normally
-class SetClass {
-public:
-  void Front(float timer) {
-    SetFront(25);
-    delay(10);
-    BB(25, timer);
-    delay(delayALL);
-  }
-
-  void Front(float timer, char direction) {
-    Front(timer);
-    if (direction == 'L' || direction == 'l') spinDegree(-90);
-    if (direction == 'R' || direction == 'r') spinDegree(90);
-    delay(delayALL);
-  }
-
-  void Back(float timer) {
-    SetBack(25);
-    delay(10);
-    FF(25, timer);
-    delay(delayALL);
-  }
-
-  void Back(float timer, char direction) {
-    Back(timer);
-    if (direction == 'L' || direction == 'l') spinDegree(-90);
-    if (direction == 'R' || direction == 'r') spinDegree(90);
-    delay(delayALL);
-  }
-};
-
-// 3. 'inline' lets you include this .h file in as many tabs as you want without errors!
-inline SetClass set_Alya;
 
 class Movements {
 public:
@@ -64,7 +32,76 @@ public:
     float initialRange = 800;
     float offsetRange = 550;  // average between +600 and +500
 
-    FF(40, initialRange + (chunkCount - 1) * offsetRange, direction);
+    FF(40, initialRange + (chunkCount - 1) * offsetRange);
+    if (direction == 'L' || direction == 'l'){
+      spinDegree(-90);
+    }
+    if (direction == 'R' || direction == 'r'){
+      spinDegree(90);
+    }
+  }
+  void BackwardChunkAt40Speed(float chunkCount) {
+    if (chunkCount <= 0) return;
+
+    float initialRange = 800;
+    float offsetRange = 525;  // average between +500 and +550
+
+    BB(40, initialRange + (chunkCount - 1) * offsetRange);
+  }
+  void BackwardChunkAt40Speed(float chunkCount, char direction) {
+    if (chunkCount <= 0) return;
+
+    float initialRange = 800;
+    float offsetRange = 525;
+
+    BB(40, initialRange + (chunkCount - 1) * offsetRange);
+    if (direction == 'L' || direction == 'l'){
+      spinDegree(-90);
+    }
+    if (direction == 'R' || direction == 'r'){
+      spinDegree(90);
+    }
+  }
+  void SetFront(float timer) {
+    ::SetFront(25);
+    delay(10);
+    BB(25, timer);
+    delay(delayALL);
+  }
+
+  void SetFront(float timer, char direction) {
+    SetFront(timer);
+    if (direction == 'L' || direction == 'l') spinDegree(-90);
+    if (direction == 'R' || direction == 'r') spinDegree(90);
+    delay(delayALL);
+  }
+  void SetFrontWall(float timer){
+    SetWall();
+    lift(4);
+    SetFront(timer);
+    lift(0);
+    SetArm();
+  }
+  void SetFrontWall(float timer, char direction){
+    SetWall();
+    lift(4);
+    SetFront(timer, direction);
+    lift(0);
+    SetArm();
+  }
+
+  void SetBack(float timer) {
+    ::SetBack(25);
+    delay(10);
+    FF(25, timer);
+    delay(delayALL);
+  }
+
+  void SetBack(float timer, char direction) {
+    SetBack(timer);
+    if (direction == 'L' || direction == 'l') spinDegree(-90);
+    if (direction == 'R' || direction == 'r') spinDegree(90);
+    delay(delayALL);
   }
 };
 

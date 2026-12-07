@@ -37,6 +37,20 @@
 
 // SetClass set_Alya;
 
+void stabilizeArm(){
+  swing_current_degree[0] = Swing_Left - 20;
+  swing_current_degree[1] = Swing_Right - 20;
+
+  servoWrite(chanal_Swing_Left, swing_current_degree[0]);
+  servoWrite(chanal_Swing_Right, swing_current_degree[1]);
+}
+void tightenGripper(){
+  for(int i = Open_Left; i <= Close_Left + 30; i++){servoWrite(chanal_Gripper_Left, i); delay(2);}
+  for(int i = Open_Right; i <= Close_Right + 30; i++){servoWrite(chanal_Gripper_Right, i); delay(2);}
+}
+  // servoWrite(chanal_Gripper_Left, Close_Left + 30);
+  // servoWrite(chanal_Gripper_Right, Close_Right + 30);
+
 void PickCan(int pick_height){ // ระยะแท่น 5 10 15 
   servoWrite(chanal_Swing_Left, Swing_Left - 3);
   servoWrite(chanal_Swing_Right, Swing_Right - 3);
@@ -135,17 +149,18 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
-  else if (pick_height != 0 && useTimer) {moveToCanTime(1250);}
+  else if (pick_height == 0 && useTimer) {moveToCanTime(1250);}
   else moveToCan0(CanZeroDistance);
-  if (pick_height != 0) {lift(pick_height - 5);}
-  delay(100);
+  if (pick_height != 0) {lift(pick_height - 2);}
+  delay(150);
   // servoCloseLeft();
   // servoCloseRight();
   servoWrite(chanal_Gripper_Left, Close_Left + 30);
   servoWrite(chanal_Gripper_Right, Close_Right + 30);
-  delay(200);
+  // tightenGripper();
+  delay(150);
   lift(pick_height + 2);
-  delay(200);
+  delay(150);
   if (switch_lr == 1) {
     vTaskResume(switchGripperTaskHandle);
     delay(10);
@@ -168,6 +183,9 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
     delay(200);
     vTaskSuspend(switchGripperTaskHandle);
   }
+  // if (pick_height != 0){
+  //   lift(pick_height + 4);
+  // }
   BB(30, 500);
   lift(3);
   servoWrite(chanal_Swing_Left, Swing_Left);
@@ -176,7 +194,61 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   // setCan1(30);
   setCanRehydrated(30);
 
-  BB(30,575);
+  BB(30,525);
+}
+void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
+  bool useTimer = 1;
+  servoWrite(chanal_Gripper_Left, Open_Left);
+  servoWrite(chanal_Gripper_Right, Open_Right);
+  SetArm();
+  lift(pick_height);
+  if (pick_height != 0) moveToCan(SonarDis);
+  else if (pick_height == 0 && useTimer) {moveToCanTime(1500);}
+  else moveToCan0(CanZeroDistance);
+  if (pick_height != 0) {lift(pick_height - 2);}
+  delay(150);
+  // servoCloseLeft();
+  // servoCloseRight();
+  servoWrite(chanal_Gripper_Left, Close_Left + 30);
+  servoWrite(chanal_Gripper_Right, Close_Right + 30);
+  // tightenGripper();
+  delay(150);
+  lift(pick_height + 2);
+  delay(150);
+  if (switch_lr == 1) {
+    vTaskResume(switchGripperTaskHandle);
+    delay(10);
+    swingGripper('l', Swing_Left - (switch_degree + 13));
+    delay(200);
+    servoWrite(chanal_Gripper_Left, Open_Left);
+    delay(200);
+    swingGripper('l', Swing_Left - switch_degree);
+    delay(300);
+    BB(30, 400);
+    switchGripper('r', 'l');
+    delay(1200);
+    servoWrite(chanal_Gripper_Right, Open_Right);
+    swingGripper('r', Swing_Right - (switch_degree + 10));
+    lift(pick_height + 4);
+    moveToCan(SonarDis);
+    lift(pick_height + 2);
+    delay(400);
+    servoCloseRight();
+    delay(200);
+    vTaskSuspend(switchGripperTaskHandle);
+  }
+  // if (pick_height != 0){
+  //   lift(pick_height + 4);
+  // }
+  BB(30, 500);
+  lift(3);
+  servoWrite(chanal_Swing_Left, Swing_Left);
+  servoWrite(chanal_Swing_Right, Swing_Right);
+
+  // setCan1(30);
+  setCanRehydrated(30);
+
+  BB(30,525 + offset);
 }
 
 void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char drop_point) {
@@ -280,7 +352,7 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 575); // some section may need + 300 offset
+  BB(30, 525); // some section may need + 300 offset
   SetArm();
 }
 void placeCan2_J(int drop_height, int distance){
@@ -559,7 +631,7 @@ void TSB(float speed, float timer, float bonusOffset) {
 
 void SetFrontWall(float speed, float timer){
   SetWall();
-  lift(3);
+  lift(4);
   SetFront(speed, timer);
   lift(0);
   SetArm();
@@ -638,7 +710,3 @@ void testCanImpl(){
 
 }
 
-
-void test2(){
-  set_Alya.Front(400,'L');
-}
