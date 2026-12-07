@@ -1,12 +1,12 @@
 // #### Foward (FF) ------------------
 // Chunk || speed || timer
-//   1   ||   40  ||  800
+//   1   ||   40  ||  750
 //   2   ||   40  ||  1400
 //   3   ||   40  ||  1900
 //-----------------------
 // #### Backward (BB) ---------------
 // Chunk || speed || timer
-//   1   ||   40  ||  750 (old val 850)
+//   1   ||   40  ||  700 (old val 850)
 //   2   ||   40  ||  1250
 //   3   ||   40  ||  1800
 //-----------------------
@@ -16,7 +16,7 @@
 //-----------------------
 // #### SetBack (BB)
 // speed || timer
-//   25  ||  490
+//   25  ||  490 (-50 on can implementation)
 //-----------------------
 // #### Highway (FF)
 // speed || timer
@@ -27,7 +27,6 @@
 //   25  ||  2400
 //-----------------------
 
-
 void Operation(){
   Mission_1();
   Mission_2();
@@ -35,83 +34,78 @@ void Operation(){
   Mission_4();
 }
 void Mission_1(){
-  Movements.FowardChunkAt40Speed(1);
-  Movements.SetFront(375,'L');
   Movements.FowardChunkAt40Speed(1,'L');
-  Movements.BackwardChunkAt40Speed(0.7,'R');
-  Movements.BackwardChunkAt40Speed(1);
-  Movements.SetBack(490 - 90,'R');
-  Movements.FowardChunkAt40Speed(1);
+  Movements.SetFront(400,'L');
   pickCanRehydrated(5);
   stabilizeArm();
-  Movements.BackwardChunkAt40Speed(1);
-  Movements.SetBack(450,'L');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetFront(400,'L');
+  Movements.BackwardChunkAt40Speed(1,'R');
+  Movements.FowardChunkAt40Speed(1.1,'R');
+  Movements.BackwardChunkAt40Speed(2);
+  Movements.SetBack(490 - 50, 'L');
   placeCan1_J(5,'l','c');
-  Movements.BackwardChunkAt40Speed(0.8,'R');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.SetFront(375,'R');
-  // placeCan1_J(10, 'r', 'c');
-  placeCan1Offset_J(10, 'r', 'c', -75);
-
-  // STOP();
+  stabilizeArm();
+  spinDegree(90);
+  Movements.FowardChunkAt40Speed(2,'R');
+  Movements.FowardChunkAt40Speed(2);
+  Movements.SetFrontWall(400,'L');
+  Movements.FowardChunkAt40Speed(2);
+  Movements.SetFront(400,'L');
+  placeCan1_J(15,'r','c');  
+  stabilizeArm();
 
 }
 void Mission_2(){
-  spinDegree(90);
-  Movements.SetBack(490);
+  Movements.SetBack(490,'L');
+  Movements.FowardChunkAt40Speed(2);
+  Movements.SetFront(400,'R');
+  Movements.SetBack(440);
+  Movements.FowardChunkAt40Speed(1,'R');
   pickCanRehydrated(5);
   stabilizeArm();
-  Movements.SetBack(490 - 75, 'L');
-  placeCan1_J(10,'l','l');
-  stabilizeArm(); // experiment
-  Movements.BackwardChunkAt40Speed(0.8,'R');
-  Movements.BackwardChunkAt40Speed(2,'R');
-  Movements.SetBack(490);
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.SetBack(490);
-  placeCan1_J(15,'r','c');
+  spinDegree(90);
+  Movements.FowardChunkAt40Speed(1);
+  Movements.SetFrontWall(400,'L');
+  Movements.FowardChunkAt40Speed(2);
+  Movements.SetFront(400,'L');
+  placeCan1_J(15,'l','l');
   stabilizeArm();
+  Movements.SetBack(490,'L');
+  Movements.FowardChunkAt40Speed(2);
+  Movements.SetFront(400,'R');
+  Movements.FowardChunkAt40Speed(2,'L');
+  Movements.FowardChunkAt40Speed(1,'R');
+  Movements.SetBack(490);
+  placeCan1_J(10,'r','c');
 
-  // STOP();
-
-
+  
 }
 void Mission_3(){
-  Movements.SetBack(490,'L');
-  Movements.FowardChunkAt40Speed(1);
-  Movements.SetFront(400,'R');
-  Movements.FowardChunkAt40Speed(2.8);
-  // Movements.SetFrontWall(400);
-  Movements.SetFrontWall(400,'R');
-  Movements.FowardChunkAt40Speed(2.05);
+  Movements.SetBack(465,'R');
+  Movements.FowardChunkAt40Speed(1.13,'R');
+  Movements.BackwardChunkAt40Speed(0.9);
+  Movements.SetBack(490 - 50, 'L');
+  // Movements.SetFrontWall(400,'R');
   pickCanRehydrated(0);
   stabilizeArm();
-  Movements.BackwardChunkAt40Speed(1.75,'R');
-  Movements.FowardChunkAt40Speed(1.8,'R');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetFront(400,'L');
-  placeCan1_J(5,'l','l');
-  stabilizeArm();
-  Movements.BackwardChunkAt40Speed(0.8,'R');
-  Movements.BackwardChunkAt40Speed(1);
-  Movements.SetBack(490,'R');
-  Movements.SetBack(490 - 50);
-  Movements.FowardChunkAt40Speed(1,'L');
+  Movements.BackwardChunkAt40Speed(0.05);
+  spinDegree(90);
   Movements.SetBack(490);
-  placeCan1_J(15,'r','r');
-  stabilizeArm();
-
-
-
-
-
+  Movements.FowardChunkAt40Speed(1,'R');
+  Movements.FowardChunkAt40Speed(1,'R');
+  Movements.SetBack(465);
+  placeCan1_J(10,'r','r');
+  Movements.SetBack(425,'R');
+  Movements.BackwardChunkAt40Speed(1);
+  Movements.SetBack(490 - 50,'L');
+  placeCan1_J(5,'l','l');
 }
 void Mission_4(){
-  
+  spinDegree(90);
+  Movements.FowardChunkAt40Speed(2,'R');
+  Movements.FowardChunkAt40Speed(1,'R');
+  Movements.FowardChunkAt40Speed(1,'L');
+  Movements.FowardChunkAt40Speed(1,'R');
+  Movements.FowardChunkAt40Speed(1);
 }
 /* -- Archives
   BB(40,700);

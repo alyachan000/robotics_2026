@@ -21,16 +21,16 @@ public:
   void FowardChunkAt40Speed(float chunkCount) {
     if (chunkCount <= 0) return;
 
-    float initialRange = 800;
-    float offsetRange = 550;  // average between +600 and +500
+    float initialRange = 750;
+    float offsetRange = 525;  // average between +600 and +500
 
     FF(40, initialRange + (chunkCount - 1) * offsetRange);
   }
   void FowardChunkAt40Speed(float chunkCount, char direction) {
     if (chunkCount <= 0) return;
 
-    float initialRange = 800;
-    float offsetRange = 550;  // average between +600 and +500
+    float initialRange = 750;
+    float offsetRange = 525;  // average between +600 and +500
 
     FF(40, initialRange + (chunkCount - 1) * offsetRange);
     if (direction == 'L' || direction == 'l'){
@@ -43,15 +43,15 @@ public:
   void BackwardChunkAt40Speed(float chunkCount) {
     if (chunkCount <= 0) return;
 
-    float initialRange = 800;
-    float offsetRange = 525;  // average between +500 and +550
+    float initialRange = 700;
+    float offsetRange = 525;
 
     BB(40, initialRange + (chunkCount - 1) * offsetRange);
   }
   void BackwardChunkAt40Speed(float chunkCount, char direction) {
     if (chunkCount <= 0) return;
 
-    float initialRange = 800;
+    float initialRange = 700;
     float offsetRange = 525;
 
     BB(40, initialRange + (chunkCount - 1) * offsetRange);

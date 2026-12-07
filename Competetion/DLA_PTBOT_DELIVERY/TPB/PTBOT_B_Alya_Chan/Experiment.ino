@@ -1,12 +1,12 @@
 // #### Foward (FF) ------------------
 // Chunk || speed || timer
-//   1   ||   40  ||  800
+//   1   ||   40  ||  750
 //   2   ||   40  ||  1400
 //   3   ||   40  ||  1900
 //-----------------------
 // #### Backward (BB) ---------------
 // Chunk || speed || timer
-//   1   ||   40  ||  750 (old val 850)
+//   1   ||   40  ||  700 (old val 850)
 //   2   ||   40  ||  1250
 //   3   ||   40  ||  1800
 //-----------------------
@@ -35,6 +35,13 @@ void Experiment(){
   Lab_04();
 }
 void Lab_01(){
+  // Movements.FowardChunkAt40Speed(1);
+  // STOP();
+  // Movements.FowardChunkAt40Speed(2);
+  // STOP();
+  Movements.BackwardChunkAt40Speed(1);
+  STOP();
+  Movements.BackwardChunkAt40Speed(2);
 
 }
 void Lab_02(){
