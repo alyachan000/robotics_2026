@@ -150,7 +150,7 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
-  else if (pick_height == 0 && useTimer) {moveToCanTime(1600);}
+  else if (pick_height == 0 && useTimer) {moveToCanTime(2300);}
   else moveToCan0(CanZeroDistance);
   if (pick_height != 0) {lift(pick_height - 2);}
   delay(150);
@@ -204,7 +204,7 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
-  else if (pick_height == 0 && useTimer) {moveToCanTime(1600);}
+  else if (pick_height == 0 && useTimer) {moveToCanTime(2300);}
   else moveToCan0(CanZeroDistance);
   if (pick_height != 0) {lift(pick_height - 2);}
   delay(150);
@@ -346,12 +346,12 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   if (from_gripper == 'l') {
-    servoWrite(chanal_Gripper_Left, Open_Left);
-    servoWrite(chanal_Gripper_Left, Open_Left + 30);
+    // servoWrite(chanal_Gripper_Left, Open_Left);
+    servoWrite(chanal_Gripper_Left, Open_Left + 35);
   }
   if (from_gripper == 'r') {
-    servoWrite(chanal_Gripper_Right, Open_Right);
-    servoWrite(chanal_Gripper_Right, Open_Right + 30);
+    // servoWrite(chanal_Gripper_Right, Open_Right);
+    servoWrite(chanal_Gripper_Right, Open_Right + 35);
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
@@ -409,10 +409,10 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   if (from_gripper == 'l') {
-    servoWrite(chanal_Gripper_Left, Open_Left);
+    servoWrite(chanal_Gripper_Left, Open_Left + 35);
   }
   if (from_gripper == 'r') {
-    servoWrite(chanal_Gripper_Right, Open_Right);
+    servoWrite(chanal_Gripper_Right, Open_Right + 35);
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);

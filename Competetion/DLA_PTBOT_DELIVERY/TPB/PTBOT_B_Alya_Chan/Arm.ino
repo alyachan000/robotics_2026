@@ -14,8 +14,8 @@ void SetArm() {
   servoWrite(chanal_Swing_Right, Swing_Right);
 }
 void KeepArm() {
-  servoWrite(chanal_Swing_Left, Swing_Left - 45);
-  servoWrite(chanal_Swing_Right, Swing_Right - 45);
+  servoWrite(chanal_Swing_Left, Swing_Left - 40);
+  servoWrite(chanal_Swing_Right, Swing_Right - 40);
   servoCloseLeft();
   servoCloseRight();
 }
@@ -29,7 +29,7 @@ void servoOpenLeft() {
 }
 
 void servoCloseLeft() {
-  servoWrite(chanal_Gripper_Left, Close_Left);
+  servoWrite(chanal_Gripper_Left, Close_Left - 5);
 }
 
 void servoOpenRight() {
@@ -40,7 +40,7 @@ void servoOpenRight() {
 }
 
 void servoCloseRight() {
-  servoWrite(chanal_Gripper_Right, Close_Right);
+  servoWrite(chanal_Gripper_Right, Close_Right - 5);
 }
 
 
@@ -211,7 +211,7 @@ void moveToCan0(int distance) {
 }
 void moveToCanTime(int time) {
   unsigned long int timer = millis();
-  while (millis() - timer < time) FF(15);
+  while (millis() - timer < time) FF(12);
   motorStop();
 }
 
