@@ -34,92 +34,93 @@ void Operation(){
   Mission_4();
 }
 void Mission_1(){
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.SetBack(490);
-  Movements.FowardChunkAt40Speed(2,'R');
-  Movements.BackwardChunkAt40Speed(0.95);
-  // Movements.SetFrontWall(400,'L');
-  Movements.SetBack(490 - 75, 'L');
+  FowardChunkAt40Speed(1);
+  sfw(400,'R');
+  FowardChunkAt40Speed(1.05,'R');
+  sb(490);
   pickCanRehydrated(5);
   stabilizeArm();
-  spinDegree(90);
-  Movements.SetBack(490);
-  Movements.FowardChunkAt40Speed(3);
-  Movements.SetFrontWall(400,'L');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.SetBack(490);
-  placeCan1_J(15,'l','l');
-  stabilizeArm();
-  Movements.SetBack(490,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetFront(400,'L');
+  sb(490,'L');
+  FowardChunkAt40Speed(1);
+  sf(400,'R');
+  FowardChunkAt40Speed(1,'L');
+  FowardChunkAt40Speed(1,'L');
+  FowardChunkAt40Speed(1);
+  sfw(400,'R');
   placeCan1_J(5,'r','c');
+  stabilizeArm();
+  sb(490,'R');
+  FowardChunkAt40Speed(1,'L');
+  BackwardChunkAt40Speed(1,'R');
+  FowardChunkAt40Speed(1,'R');
+  // FowardChunkAt40Speed(1);
+  // spinDegree(-180);
+  BackwardChunkAt40Speed(2);
+  sb(490 - 50,'L');
+  placeCan1_J(10,'l','l');
+  stabilizeArm();
 
-  // STOP();
+  STOP();
+
 
 }
 void Mission_2(){
-  spinDegree(-90);
-  Movements.FowardChunkAt40Speed(1);
-  Movements.SetFront(400,'R');
-  pickCanRehydrated(0, SWITCH_LR);
-  stabilizeArm();
-  Movements.SetBack(490,'R');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.BackwardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1);
-  Movements.SetFrontWall(400,'L');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.SetBack(490);
-  placeCan1_J(15,'r','r');
-  stabilizeArm();
-  Movements.SetBack(490,'L');
-  Movements.FowardChunkAt40Speed(1);
-  Movements.SetFront(400,'R');
-  Movements.FowardChunkAt40Speed(2,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetBack(475 - 50);
-  placeCan1_J(10,'r','c');
-  stabilizeArm();
-
-  // STOP();
-}
-void Mission_3(){
-  Movements.SetBack(475,'R');
-  Movements.FowardChunkAt40Speed(0.95,'R');
-  Movements.FowardChunkAt40Speed(1.95);
-  Movements.SetFrontWall(400,'L');
-  Movements.FowardChunkAt40Speed(2);
-  Movements.SetFront(400,'L');
+  KeepArm();
+  spinDegree(90);
+  sb(490 - 50);
+  FowardChunkAt40Speed(1,'L');
+  sb(475 - 50);
   pickCanRehydrated(5);
-  stabilizeArm();
-  Movements.SetBack(490,'L');
-  Movements.FowardChunkAt40Speed(2);
-  Movements.SetFront(400,'R');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetFront(400,'L');
-  placeCan1_J(5,'r','r');
+  sb(475, 'R');
+  BackwardChunkAt40Speed(1);
+  sb(490 - 50, 'L');
+  placeCan1_J(10, 'r', 'r');
   stabilizeArm();
   spinDegree(90);
-  Movements.SetFront(400,'L');
-  Movements.BackwardChunkAt40Speed(1,'R');
-  Movements.FowardChunkAt40Speed(1,'L');
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.SetBack(475);
-  placeCan1_J(10,'l','l');
-  Movements.SetBack(475,'L');
+  sb(490);
+  FowardChunkAt40Speed(2, 'R');
+  BackwardChunkAt40Speed(1);
+  sb(490 - 25, 'L');
+  placeCan1_J(15, 'l', 'c');
+  stabilizeArm();
+
+  STOP();
+}
+void Mission_3(){
   KeepArm();
-  Movements.FowardChunkAt40Speed(1,'R');
-  Movements.FowardChunkAt40Speed(1);
+  spinDegree(90);
+  sb(490);
+  FowardChunkAt40Speed(2, 'R');
+  FowardChunkAt40Speed(1,'R');
+  sf(400,'L');
+  pickCanRehydrated(0);
+  stabilizeArm();
+  BackwardChunkAt40Speed(0.05);
+  spinDegree(-90);
+  sfw(400,'R');
+  placeCan1_J(5,'r','r');
+  stabilizeArm();
+  sb(490,'R');
+  FowardChunkAt40Speed(1,'L');
+  BackwardChunkAt40Speed(1,'L');
+  BackwardChunkAt40Speed(2);
+  sb(490 - 50, 'L');
+  placeCan1_J(15,'l','l');
+  stabilizeArm();
 
-
-
-
+  STOP();
 }
 void Mission_4(){
+  KeepArm();
+  lift(3.5);
+  spinDegree(90);
+  sb(490);
+  FowardChunkAt40Speed(3);
+  sf(400, 'L');
+  spinDegree(-90);
+  FowardChunkAt40Speed(2);
+  sf(400,'R');
+  BackwardChunkAt40Speed(1);
 
 }
 /* -- Archives

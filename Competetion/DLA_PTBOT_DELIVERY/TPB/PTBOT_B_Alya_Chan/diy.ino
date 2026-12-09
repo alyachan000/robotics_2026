@@ -37,49 +37,112 @@
 
 // SetClass set_Alya;
 
-void stabilizeArm(){
+void FowardChunkAt40Speed(float chunkCount) {
+  Movements.FowardChunkAt40Speed(chunkCount);
+}
+void FowardChunkAt40Speed(float chunkCount, char direction) {
+  Movements.FowardChunkAt40Speed(chunkCount,direction);
+}
+void BackwardChunkAt40Speed(float chunkCount) {
+  Movements.BackwardChunkAt40Speed(chunkCount);
+}
+void BackwardChunkAt40Speed(float chunkCount, char direction) {
+  Movements.BackwardChunkAt40Speed(chunkCount, direction);
+}
+void sf(float timer) {
+  SetFront(25);
+  delay(10);
+  BB(25, timer);
+  delay(delayALL);
+}
+
+void sf(float timer, char direction) {
+  sf(timer);
+  if (direction == 'L' || direction == 'l') spinDegree(-90);
+  if (direction == 'R' || direction == 'r') spinDegree(90);
+  delay(delayALL);
+}
+void sfw(float timer) {
+  SetWall();
+  lift(4);
+  sf(timer);
+  lift(0);
+  SetArm();
+}
+void sfw(float timer, char direction) {
+  SetWall();
+  lift(4);
+  sf(timer, direction);
+  lift(0);
+  SetArm();
+}
+
+void sb(float timer) {
+  SetBack(25);
+  delay(10);
+  FF(25, timer);
+  delay(delayALL);
+}
+
+void sb(float timer, char direction) {
+  sb(timer);
+  if (direction == 'L' || direction == 'l') spinDegree(-90);
+  if (direction == 'R' || direction == 'r') spinDegree(90);
+  delay(delayALL);
+}
+
+void stabilizeArm() {
   swing_current_degree[0] = Swing_Left - 22;
   swing_current_degree[1] = Swing_Right - 22;
 
   servoWrite(chanal_Swing_Left, swing_current_degree[0]);
   servoWrite(chanal_Swing_Right, swing_current_degree[1]);
-  
 }
-void tightenGripper(){
-  for(int i = Open_Left; i <= Close_Left + 30; i++){servoWrite(chanal_Gripper_Left, i); delay(2);}
-  for(int i = Open_Right; i <= Close_Right + 30; i++){servoWrite(chanal_Gripper_Right, i); delay(2);}
+void tightenGripper() {
+  for (int i = Open_Left; i <= Close_Left + 30; i++) {
+    servoWrite(chanal_Gripper_Left, i);
+    delay(2);
+  }
+  for (int i = Open_Right; i <= Close_Right + 30; i++) {
+    servoWrite(chanal_Gripper_Right, i);
+    delay(2);
+  }
 }
-  // servoWrite(chanal_Gripper_Left, Close_Left + 30);
-  // servoWrite(chanal_Gripper_Right, Close_Right + 30);
+// servoWrite(chanal_Gripper_Left, Close_Left + 30);
+// servoWrite(chanal_Gripper_Right, Close_Right + 30);
 
-void PickCan(int pick_height){ // ระยะแท่น 5 10 15 
+void PickCan(int pick_height) {  // ระยะแท่น 5 10 15
   servoWrite(chanal_Swing_Left, Swing_Left - 3);
   servoWrite(chanal_Swing_Right, Swing_Right - 3);
   servoWrite(chanal_Gripper_Left, Open_Left);
   servoWrite(chanal_Gripper_Right, Open_Right);
   lift(pick_height);
-  if (pick_height != 0) moveToCan(pick_can_distance); //float pick_can_distance = 7.5;  // ค่าระยะจอดหน้าแท่นหยิบ
+  if (pick_height != 0) moveToCan(pick_can_distance);  //float pick_can_distance = 7.5;  // ค่าระยะจอดหน้าแท่นหยิบ
   else moveToCan0(can_distance);
   delay(100);
   servoCloseLeft();
   servoCloseRight();
   delay(200);
-  lift(pick_height + 3); // ยกเผื่อไว้อีก 1 cm
+  lift(pick_height + 3);  // ยกเผื่อไว้อีก 1 cm
   delay(300);
 }
-void set_clos_open(){
-  STOP();servoCloseLeft();
-  STOP();servoCloseRight();
-  STOP();servoOpenLeft();
-  STOP();servoOpenRight();
+void set_clos_open() {
+  STOP();
+  servoCloseLeft();
+  STOP();
+  servoCloseRight();
+  STOP();
+  servoOpenLeft();
+  STOP();
+  servoOpenRight();
 }
-void get_b(int lif){  // จับกระป๋อง (ยก lif)
+void get_b(int lif) {  // จับกระป๋อง (ยก lif)
   servoCloseLeft();
   servoCloseRight();
   lift(lif);
 }
-void drop_b(int open){  // กางแขน คู่  
-  servoWrite(chanal_Gripper_Left, Close_Left - open); //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
+void drop_b(int open) {                                // กางแขน คู่
+  servoWrite(chanal_Gripper_Left, Close_Left - open);  //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
   servoWrite(chanal_Gripper_Right, Close_Right - open);
   delay(1000);
   servoOpenLeft();
@@ -91,10 +154,12 @@ void setCan1(int open) {
   delay(150);
   // servoWrite(chanal_Gripper_Left, Open_Left);
   // servoWrite(chanal_Gripper_Right, Open_Right);
-  servoWrite(chanal_Gripper_Left, Close_Left - open); //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
+  servoWrite(chanal_Gripper_Left, Close_Left - open);  //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
   servoWrite(chanal_Gripper_Right, Close_Right - open);
   delay(1000);
-  FF(10);delay(200); motorStop();
+  FF(10);
+  delay(200);
+  motorStop();
   lift(0);
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -107,13 +172,21 @@ void setCanRehydrated(int open) {
   delay(150);
   // servoWrite(chanal_Gripper_Left, Open_Left);
   // servoWrite(chanal_Gripper_Right, Open_Right);
-  for (int i = Close_Left; i >= Close_Left - open; i--) {servoWrite(chanal_Gripper_Left, i); delay(1);}
-  for (int i = Close_Right; i >= Close_Right - open; i--) {servoWrite(chanal_Gripper_Right, i); delay(1);}
+  for (int i = Close_Left; i >= Close_Left - open; i--) {
+    servoWrite(chanal_Gripper_Left, i);
+    delay(1);
+  }
+  for (int i = Close_Right; i >= Close_Right - open; i--) {
+    servoWrite(chanal_Gripper_Right, i);
+    delay(1);
+  }
 
   // servoWrite(chanal_Gripper_Left, Close_Left - open); //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า เลย -
   // servoWrite(chanal_Gripper_Right, Close_Right - open);
   delay(1000);
-  FF(10);delay(200); motorStop();
+  FF(10);
+  delay(200);
+  motorStop();
   lift(0);
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -122,24 +195,38 @@ void setCanRehydrated(int open) {
   delay(150);
 }
 
-void set_close_open(){
-  STOP();servoCloseLeft();
-  STOP();servoOpenLeft();
-  STOP();servoCloseRight();
-  STOP();servoOpenRight();
+void set_close_open() {
+  STOP();
+  servoCloseLeft();
+  STOP();
+  servoOpenLeft();
+  STOP();
+  servoCloseRight();
+  STOP();
+  servoOpenRight();
 }
-void releaseCan(char gripperSide){
-  if (gripperSide == 'L' || gripperSide == 'l'){
-    for(int i = Close_Left; i >= Open_Left - 15; i--){servoWrite(chanal_Gripper_Left, i); delay(5);}
+void releaseCan(char gripperSide) {
+  if (gripperSide == 'L' || gripperSide == 'l') {
+    for (int i = Close_Left; i >= Open_Left - 15; i--) {
+      servoWrite(chanal_Gripper_Left, i);
+      delay(5);
+    }
     delay(delayALL);
-  }
-  else if(gripperSide == 'R' || gripperSide == 'r'){
-    for(int i = Close_Right; i >= Open_Right - 15; i--){servoWrite(chanal_Gripper_Right, i); delay(5);}
+  } else if (gripperSide == 'R' || gripperSide == 'r') {
+    for (int i = Close_Right; i >= Open_Right - 15; i--) {
+      servoWrite(chanal_Gripper_Right, i);
+      delay(5);
+    }
     delay(delayALL);
-  }
-  else if(gripperSide == 'A' || gripperSide == 'a'){
-    for(int i = Close_Left; i >= Open_Left - 15; i--){servoWrite(chanal_Gripper_Left, i); delay(3);}
-    for(int i = Close_Right; i >= Open_Right - 15; i--){servoWrite(chanal_Gripper_Right, i); delay(3);}
+  } else if (gripperSide == 'A' || gripperSide == 'a') {
+    for (int i = Close_Left; i >= Open_Left - 15; i--) {
+      servoWrite(chanal_Gripper_Left, i);
+      delay(3);
+    }
+    for (int i = Close_Right; i >= Open_Right - 15; i--) {
+      servoWrite(chanal_Gripper_Right, i);
+      delay(3);
+    }
     delay(delayALL);
   }
 }
@@ -150,9 +237,10 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
-  else if (pick_height == 0 && useTimer) {moveToCanTime(2300);}
-  else moveToCan0(CanZeroDistance);
-  if (pick_height != 0) {lift(pick_height - 2);}
+  else if (pick_height == 0 && useTimer) {
+    moveToCanTime(2300);
+  } else moveToCan0(CanZeroDistance);
+  if (pick_height != 0) { lift(pick_height - 2); }
   delay(150);
   // servoCloseLeft();
   // servoCloseRight();
@@ -195,7 +283,7 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   // setCan1(30);
   setCanRehydrated(30);
 
-  BB(30,525);
+  BB(30, 525);
 }
 void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   bool useTimer = 1;
@@ -204,9 +292,10 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
-  else if (pick_height == 0 && useTimer) {moveToCanTime(2300);}
-  else moveToCan0(CanZeroDistance);
-  if (pick_height != 0) {lift(pick_height - 2);}
+  else if (pick_height == 0 && useTimer) {
+    moveToCanTime(2300);
+  } else moveToCan0(CanZeroDistance);
+  if (pick_height != 0) { lift(pick_height - 2); }
   delay(150);
   // servoCloseLeft();
   // servoCloseRight();
@@ -249,7 +338,7 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   // setCan1(30);
   setCanRehydrated(30);
 
-  BB(30,525 + offset);
+  BB(30, 525 + offset);
 }
 
 void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char drop_point) {
@@ -293,9 +382,9 @@ void placeCan1Rehydrated(int drop_height, int distance, char from_gripper, char 
   servoWrite(chanal_Swing_Right, Swing_Right);
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 575); // some section may need + 300 offset
+  BB(30, 575);  // some section may need + 300 offset
 }
-void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance){
+void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distance) {
   bool switch_can = 0;
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -330,7 +419,7 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
 
 
   // FF(10, MoveTimerPlace);
-  motorStop();//  delay(delayALL);
+  motorStop();  //  delay(delayALL);
   // if (from_gripper == 'l') {
   //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // }
@@ -355,10 +444,10 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 525); // some section may need + 300 offset
+  BB(30, 525);  // some section may need + 300 offset
   SetArm();
 }
-void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, float offset){
+void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, float offset) {
   bool switch_can = 0;
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -393,7 +482,7 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
 
 
   // FF(10, MoveTimerPlace);
-  motorStop();//  delay(delayALL);
+  motorStop();  //  delay(delayALL);
   // if (from_gripper == 'l') {
   //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // }
@@ -416,10 +505,10 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 525 + offset); // some section may need + 300 offset
+  BB(30, 525 + offset);  // some section may need + 300 offset
   SetArm();
 }
-void placeCan2_J(int drop_height, int distance){
+void placeCan2_J(int drop_height, int distance) {
   bool switch_can = 0;
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
@@ -435,7 +524,7 @@ void placeCan2_J(int drop_height, int distance){
   }
 
   // FF(10, MoveTimerPlace);
-  motorStop(); //delay(delayALL);
+  motorStop();  //delay(delayALL);
   // servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // servoWrite(chanal_Gripper_Right, Open_Right - 15);
   lift(drop_height + 0.7);
@@ -448,7 +537,7 @@ void placeCan2_J(int drop_height, int distance){
   // servoWrite(chanal_Swing_Right, Swing_Right);
   setupServo();
   vTaskSuspend(switchGripperTaskHandle);
-  BB(30, 575); // some section may need + 300 offset
+  BB(30, 575);  // some section may need + 300 offset
   SetArm();
 }
 
@@ -468,7 +557,6 @@ void grabCanRaw(int pick_height, bool switch_lr) {
   servoWrite(chanal_Swing_Right, Swing_Right);
 
   // setCan1(30);
-
 }
 // Helper function: returns true ONLY ONCE per press (ignores holding)
 bool isPressedOnce(int btn) {
@@ -501,11 +589,11 @@ void testFF(float speed, float timer, float bonusOffset) {
   int baseTimer = (int)timer;
 
   lcdClear();
-  lcdPrintText(5, 5,   "FF TEST",                    ST77XX_YELLOW);
-  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
-  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
-  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
+  lcdPrintText(5, 5, "FF TEST", ST77XX_YELLOW);
+  lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
+  lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst", ST77XX_WHITE);
 
   while (1) {
     // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
@@ -527,9 +615,9 @@ void testFF(float speed, float timer, float bonusOffset) {
       bonus += (int)bonusOffset;
 
       // Update screen
-      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
-      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ", ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ", ST77XX_CYAN);
     }
 
     // Press B once: reset bonus back to 0
@@ -538,9 +626,9 @@ void testFF(float speed, float timer, float bonusOffset) {
       beep(200);
       Serial.println("Reset bonus to 0");
 
-      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
       lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
+      lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
     }
   }
 }
@@ -551,11 +639,11 @@ void testBB(float speed, float timer, float bonusOffset) {
   int baseTimer = (int)timer;
 
   lcdClear();
-  lcdPrintText(5, 5,   "BB TEST",                    ST77XX_YELLOW);
-  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
-  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
-  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
+  lcdPrintText(5, 5, "BB TEST", ST77XX_YELLOW);
+  lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
+  lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst", ST77XX_WHITE);
 
   while (1) {
     // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
@@ -577,9 +665,9 @@ void testBB(float speed, float timer, float bonusOffset) {
       bonus += (int)bonusOffset;
 
       // Update screen
-      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
-      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ", ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ", ST77XX_CYAN);
     }
 
     // Press B once: reset bonus back to 0
@@ -588,9 +676,9 @@ void testBB(float speed, float timer, float bonusOffset) {
       beep(200);
       Serial.println("Reset bonus to 0");
 
-      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
       lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
+      lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
     }
   }
 }
@@ -600,11 +688,11 @@ void TSF(float speed, float timer, float bonusOffset) {
   int baseTimer = (int)timer;
 
   lcdClear();
-  lcdPrintText(5, 5,   "SetFront TEST",                    ST77XX_YELLOW);
-  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
-  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
-  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
+  lcdPrintText(5, 5, "SetFront TEST", ST77XX_YELLOW);
+  lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
+  lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst", ST77XX_WHITE);
 
   while (1) {
     // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
@@ -626,9 +714,9 @@ void TSF(float speed, float timer, float bonusOffset) {
       bonus += (int)bonusOffset;
 
       // Update screen
-      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
-      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ", ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ", ST77XX_CYAN);
     }
 
     // Press B once: reset bonus back to 0
@@ -637,9 +725,9 @@ void TSF(float speed, float timer, float bonusOffset) {
       beep(200);
       Serial.println("Reset bonus to 0");
 
-      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
       lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
+      lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
     }
   }
 }
@@ -649,11 +737,11 @@ void TSB(float speed, float timer, float bonusOffset) {
   int baseTimer = (int)timer;
 
   lcdClear();
-  lcdPrintText(5, 5,   "SetBack TEST",                    ST77XX_YELLOW);
-  lcdPrintText(5, 30,  "Last: -     ",               ST77XX_WHITE);
-  lcdPrintText(5, 55,  "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-  lcdPrintText(5, 80,  "Bns : +0    ",               ST77XX_CYAN);
-  lcdPrintText(5, 105, "A:Go  B:Rst",                ST77XX_WHITE);
+  lcdPrintText(5, 5, "SetBack TEST", ST77XX_YELLOW);
+  lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
+  lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
+  lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
+  lcdPrintText(5, 105, "A:Go  B:Rst", ST77XX_WHITE);
 
   while (1) {
     // Press A once: run FF(speed, timer + bonus), then add bonusOffset for next run
@@ -675,9 +763,9 @@ void TSB(float speed, float timer, float bonusOffset) {
       bonus += (int)bonusOffset;
 
       // Update screen
-      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ",                 ST77XX_WHITE);
-      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ",       ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ",                  ST77XX_CYAN);
+      lcdPrintText(5, 30, "Last: " + String(lastRun) + "   ", ST77XX_WHITE);
+      lcdPrintText(5, 55, "Next: " + String(baseTimer + bonus) + "   ", ST77XX_GREEN);
+      lcdPrintText(5, 80, "Bns : +" + String(bonus) + "   ", ST77XX_CYAN);
     }
 
     // Press B once: reset bonus back to 0
@@ -686,22 +774,22 @@ void TSB(float speed, float timer, float bonusOffset) {
       beep(200);
       Serial.println("Reset bonus to 0");
 
-      lcdPrintText(5, 30, "Last: -     ",               ST77XX_WHITE);
+      lcdPrintText(5, 30, "Last: -     ", ST77XX_WHITE);
       lcdPrintText(5, 55, "Next: " + String(baseTimer) + "   ", ST77XX_GREEN);
-      lcdPrintText(5, 80, "Bns : +0    ",               ST77XX_CYAN);
+      lcdPrintText(5, 80, "Bns : +0    ", ST77XX_CYAN);
     }
   }
 }
 
-void SetFrontWall(float speed, float timer){
+void SetFrontWall(float speed, float timer) {
   SetWall();
   lift(4);
   SetFront(speed, timer);
   lift(0);
   SetArm();
 }
-void testCanImpl(){
-//--- Templates/Legacies
+void testCanImpl() {
+  //--- Templates/Legacies
   // get_b(5); //คีบ แล้ว(ยก)
   // delay(2000);
   // setCan1(30); // มีระยะกางมือจับเล็กน้อย(open)
@@ -730,47 +818,45 @@ void testCanImpl(){
   // STOP();
   // placeCan2_J(15,SonarDis);
   // pickCanRehydrated(5, NO_SWITCH_LR);
-  
 
-//---
-//--- Green
-  SetBack(25,450,'L');
+
+  //---
+  //--- Green
+  SetBack(25, 450, 'L');
   pickCanRehydrated(0);
   spinDegree(90);
-  FF(40,800);
+  FF(40, 800);
   // SetFront(25,400,'L'); // temporary remove due to environment
-  spinDegree(-90); // temporary filler
+  spinDegree(-90);  // temporary filler
   // placeCan2_J(5);
-  placeCan1_J(5,'r','c');
-  placeCan1_J(5,'l','l');
+  placeCan1_J(5, 'r', 'c');
+  placeCan1_J(5, 'l', 'l');
   STOP();
-  
-//--- Yellow
-  SetBack(25,490,'R');
-  BB(40,750);
-  SetBack(25,450,'L');
+
+  //--- Yellow
+  SetBack(25, 490, 'R');
+  BB(40, 750);
+  SetBack(25, 450, 'L');
   pickCanRehydrated(5);
   spinDegree(90);
-  FF(40,800);
+  FF(40, 800);
   // SetFront(25,400,'L'); // temporary remove due to environment
-  spinDegree(-90); // temporary filler
+  spinDegree(-90);  // temporary filler
   // placeCan2_J(10);
-  placeCan1_J(10,'l', 'c');
-  placeCan1_J(10,'r','r');
+  placeCan1_J(10, 'l', 'c');
+  placeCan1_J(10, 'r', 'r');
   STOP();
 
-//--- Red
-  SetBack(25,490,'R');
-  BB(40,750);
-  SetBack(25,450,'L');
+  //--- Red
+  SetBack(25, 490, 'R');
+  BB(40, 750);
+  SetBack(25, 450, 'L');
   pickCanRehydrated(5);
   spinDegree(90);
-  FF(40,800);
+  FF(40, 800);
   // SetFront(25,400,'L'); // temporary remove due to environment
-  spinDegree(-90); // temporary filler
+  spinDegree(-90);  // temporary filler
   // placeCan2_J(15);
-  placeCan1_J(15,'l','c');
-  placeCan1_J(15,'r','r');
-
+  placeCan1_J(15, 'l', 'c');
+  placeCan1_J(15, 'r', 'r');
 }
-
