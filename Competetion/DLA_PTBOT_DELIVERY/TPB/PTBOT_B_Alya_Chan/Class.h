@@ -22,7 +22,7 @@ public:
     if (chunkCount <= 0) return;
 
     float initialRange = 750;
-    float offsetRange = 525;  // average between +600 and +500
+    float offsetRange = 525;  // average between +575 and +500
 
     FF(40, initialRange + (chunkCount - 1) * offsetRange);
   }
@@ -30,7 +30,7 @@ public:
     if (chunkCount <= 0) return;
 
     float initialRange = 750;
-    float offsetRange = 525;  // average between +600 and +500
+    float offsetRange = 525;  // average between +575 and +500
 
     FF(40, initialRange + (chunkCount - 1) * offsetRange);
     if (direction == 'L' || direction == 'l'){

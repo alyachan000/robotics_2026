@@ -232,8 +232,8 @@ void releaseCan(char gripperSide) {
 }
 void pickCanRehydrated(int pick_height, bool switch_lr) {
   bool useTimer = 1;
-  servoWrite(chanal_Gripper_Left, Open_Left);
-  servoWrite(chanal_Gripper_Right, Open_Right);
+  servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  servoWrite(chanal_Gripper_Right, Open_Right - 15);
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
@@ -287,8 +287,8 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
 }
 void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   bool useTimer = 1;
-  servoWrite(chanal_Gripper_Left, Open_Left);
-  servoWrite(chanal_Gripper_Right, Open_Right);
+  servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  servoWrite(chanal_Gripper_Right, Open_Right - 15);
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
