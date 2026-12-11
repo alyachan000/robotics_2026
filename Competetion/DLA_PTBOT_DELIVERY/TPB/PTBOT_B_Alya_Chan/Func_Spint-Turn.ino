@@ -2,7 +2,7 @@ void spinDegree(int relative_degree) {
   setAngleOffset();
   current_degree = 0;
   int min_speed = 20;                             // ความเร็วต่ำสุด
-  int max_speed = 70;                            // ความเร็วสูงสุด
+  int max_speed = 60;                            // ความเร็วสูงสุด
   float kp = 2.0;                                 // KP 0.8
   float kd = 10.0;                                 // KD 1.0
   float small_angle_threshold = 45;               // หุ่นยนต์จะใช้ความเร็วต่ำสุดเมื่อเข้าใกล้องศาที่กำหนด

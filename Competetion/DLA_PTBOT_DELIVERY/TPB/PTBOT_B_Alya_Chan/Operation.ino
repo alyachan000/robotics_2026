@@ -1,14 +1,14 @@
 // #### Foward (FF) ------------------
 // Chunk || speed || timer
 //   1   ||   40  ||  750
-//   2   ||   40  ||  1400
-//   3   ||   40  ||  1900
+//   2   ||   40  ||  1250
+//   3   ||   40  ||  1750
 //-----------------------
 // #### Backward (BB) ---------------
 // Chunk || speed || timer
 //   1   ||   40  ||  700 (old val 850)
-//   2   ||   40  ||  1250
-//   3   ||   40  ||  1800
+//   2   ||   40  ||  1200
+//   3   ||   40  ||  1700
 //-----------------------
 // #### SetFront (FF)
 // speed || timer
@@ -16,7 +16,7 @@
 //-----------------------
 // #### SetBack (BB)
 // speed || timer
-//   25  ||  490 (-50 on can implementation)
+//   25  ||  440 (-50 on can implementation)
 //-----------------------
 // #### Highway (FF)
 // speed || timer
@@ -37,10 +37,10 @@ void Mission_1(){
   FowardChunkAt40Speed(1);
   sfw(400,'R');
   FowardChunkAt40Speed(1.05,'R');
-  sb(490);
+  sb(440);
   pickCanRehydrated(5);
   stabilizeArm();
-  sb(490,'L');
+  sb(440,'L');
   FowardChunkAt40Speed(1);
   sf(400,'R');
   FowardChunkAt40Speed(1,'L');
@@ -49,14 +49,14 @@ void Mission_1(){
   sfw(400,'R');
   placeCan1_J(5,'r','c');
   stabilizeArm();
-  sb(490,'R');
+  sb(440,'R');
   FowardChunkAt40Speed(1,'L');
   BackwardChunkAt40Speed(1,'R');
   FowardChunkAt40Speed(1,'R');
   // FowardChunkAt40Speed(1);
   // spinDegree(-180);
   BackwardChunkAt40Speed(2);
-  sb(490 - 50,'L');
+  sb(440,'L');
   placeCan1_J(10,'l','l');
   stabilizeArm();
 
@@ -67,20 +67,20 @@ void Mission_1(){
 void Mission_2(){
   KeepArm();
   spinDegree(90);
-  sb(490 - 75);
+  sb(440 - 25);
   FowardChunkAt40Speed(1,'L');
-  sb(475 - 50);
+  sb(475);
   pickCanRehydrated(5);
   sb(475, 'R');
   BackwardChunkAt40Speed(1);
-  sb(490 - 50, 'L');
+  sb(440, 'L');
   placeCan1_J(10, 'r', 'r');
   stabilizeArm();
   spinDegree(90);
-  sb(490);
+  sb(440);
   FowardChunkAt40Speed(2, 'R');
   BackwardChunkAt40Speed(1);
-  sb(490 - 25, 'L');
+  sb(440 - 25, 'L');
   placeCan1_J(15, 'l', 'c');
   stabilizeArm();
 
@@ -89,12 +89,12 @@ void Mission_2(){
 void Mission_3(){
   KeepArm();
   spinDegree(90);
-  sb(490);
+  sb(440);
   FowardChunkAt40Speed(2, 'R');
   FowardChunkAt40Speed(1,'R');
   sf(400,'L');
   // BackwardChunkAt40Speed(0.03);
-  motorTimeDegree(-15, 300);
+  motorTimeDegree(15, 50);
   pickCanRehydrated(0);
   stabilizeArm();
   // BackwardChunkAt40Speed(0.05);
@@ -104,11 +104,11 @@ void Mission_3(){
   sfw(400,'R');
   placeCan1_J(5,'r','r');
   stabilizeArm();
-  sb(490,'R');
+  sb(440,'R');
   FowardChunkAt40Speed(1,'L');
   BackwardChunkAt40Speed(1.15,'L');
   BackwardChunkAt40Speed(2);
-  sb(490 - 50, 'L');
+  sb(440, 'L');
   placeCan1_J(15,'l','l');
   stabilizeArm();
 
@@ -118,7 +118,7 @@ void Mission_4(){
   KeepArm();
   lift(3.5);
   spinDegree(90);
-  sb(490);
+  sb(440);
   FowardChunkAt40Speed(3);
   sfw(400, 'L');
   // spinDegree(-90);

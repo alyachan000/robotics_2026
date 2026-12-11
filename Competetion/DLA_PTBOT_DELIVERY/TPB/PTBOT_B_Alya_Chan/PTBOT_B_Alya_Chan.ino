@@ -14,8 +14,8 @@
 // Preferences ;
 /* ค่าเซ็นเซอร์ตรวจจับเส้น */
 //                  S0   S1   S2   S3   S4   S5
-int sensor_min[] = { 268, 267, 167, 248, 235, 213 };    // ค่าสีดำ
-int sensor_max[] = { 948, 949, 744, 958, 950, 919 };  // ค่าสีขาว
+int sensor_min[] = { 321, 312, 188, 237, 237, 223 };    // ค่าสีดำ
+int sensor_max[] = { 954, 938, 771, 949, 925, 899 };  // ค่าสีขาว
 int X;
 /* ค่าเซ็นเซอร์อ่านค่าสี */
 // .begin("C_Color_Cal", true);
@@ -169,6 +169,7 @@ void setup() {
   
   
   Operation();
+  
   // set_close_open();
   // testCanImpl();
   // set_Alya.Front(400,'L');

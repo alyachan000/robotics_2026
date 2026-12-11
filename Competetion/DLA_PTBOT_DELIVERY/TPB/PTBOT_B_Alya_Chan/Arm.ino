@@ -40,7 +40,7 @@ void servoOpenRight() {
 }
 
 void servoCloseRight() {
-  servoWrite(chanal_Gripper_Right, Close_Right - 5);
+  servoWrite(chanal_Gripper_Right, Close_Right - 15);
 }
 
 
@@ -212,6 +212,14 @@ void moveToCan0(int distance) {
 void moveToCanTime(int time) {
   unsigned long int timer = millis();
   while (millis() - timer < time) FF(12);
+  motorStop();
+}
+void moveToCanTimeRehydrated(unsigned long endTimer){
+  unsigned long startTime = millis();
+  while(1){
+    if (millis() - startTime >= endTimer) break;
+    FF(12);
+  }
   motorStop();
 }
 

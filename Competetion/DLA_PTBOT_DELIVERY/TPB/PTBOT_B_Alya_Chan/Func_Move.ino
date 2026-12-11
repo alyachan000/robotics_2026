@@ -327,18 +327,42 @@ void BB(int speed, float timer, char select, float turnTimer) {
   delay(delayALL);
 }
 
+// void SetFront(int speed) {
+//   previous_error_forward = 0;
+//   while (1) {
+//     readLine();
+//     if (line_value[0] <= 50 && line_value[1] <= 50) {
+//       motorStop();
+//       break;
+//     }
+//     else {
+//       if (line_value[0] <= 50) motorWrite(1, -15); //-15
+//       else motorWrite(1, speed);
+//       if (line_value[1] <= 50) motorWrite(2, -15); //-15
+//       else motorWrite(2, speed);
+//     }
+//   }
+//   delay(200);
+//   current_degree = angleRead(YAW);
+// }
 void SetFront(int speed) {
+  int left_trim  = 0;    // Increase if robot curves left while approaching  
+  int back_left  = -10;  // Closer to 0 if nose points left after stopping   (default is -15)
+  int back_right = -15;  // More negative (e.g. -20) to pull right side back more  (default is -15)
+  int left_th    = 50;   // Lower than 50 if left sensor triggers too early // (default is 50)
+  int right_th   = 50;   // (default is 50)
+
   previous_error_forward = 0;
   while (1) {
     readLine();
-    if (line_value[0] <= 50 && line_value[1] <= 50) {
+    if (line_value[0] <= left_th && line_value[1] <= right_th) {
       motorStop();
       break;
-    }
-    else {
-      if (line_value[0] <= 50) motorWrite(1, -15); //-15
-      else motorWrite(1, speed);
-      if (line_value[1] <= 50) motorWrite(2, -15); //-15
+    } else {
+      if (line_value[0] <= left_th) motorWrite(1, back_left);
+      else motorWrite(1, speed + left_trim);
+
+      if (line_value[1] <= right_th) motorWrite(2, back_right);
       else motorWrite(2, speed);
     }
   }
@@ -346,11 +370,13 @@ void SetFront(int speed) {
   current_degree = angleRead(YAW);
 }
 
+
 void SetFront(int speed, float timer) {
   SetFront(speed);
   delay(10);
   BB(speed,timer);
-  // motorTimeDegree(-speed, timer);
+  // 
+  motorTimeDegree(-speed, timer);
   delay(delayALL+50);
 }
 
