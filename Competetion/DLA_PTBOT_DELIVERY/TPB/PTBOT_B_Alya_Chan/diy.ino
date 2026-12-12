@@ -242,7 +242,7 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   } else moveToCan0(CanZeroDistance);
   if (pick_height != 0) { lift(pick_height - 2); }
   motorStop();
-  delay(300);
+  delay(500);
   // servoCloseLeft();
   // servoCloseRight();
   servoWrite(chanal_Gripper_Left, Close_Left + 30);
@@ -299,7 +299,7 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   } else moveToCan0(CanZeroDistance);
   if (pick_height != 0) { lift(pick_height - 2); }
   motorStop();
-  delay(300);
+  delay(500);
   // servoCloseLeft();
   // servoCloseRight();
   servoWrite(chanal_Gripper_Left, Close_Left + 30);

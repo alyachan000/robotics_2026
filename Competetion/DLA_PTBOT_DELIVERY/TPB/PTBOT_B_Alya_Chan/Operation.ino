@@ -34,89 +34,21 @@ void Operation(){
   Mission_4();
 }
 void Mission_1(){
-  // setAngleOffset();
-  // current_angle = 0;
+  setAngleOffset();
+  current_degree = 0;
+  FowardChunkAt40Speed(3);
+  sfw(400,'R');
+  
 
-  FowardChunkAt40Speed(1);
-  sf(400,'L');
-  FowardChunkAt40Speed(1);
-  sf(400);
-  sf(400,'L');
-  motorTimeDegree(15,250);
-  pickCanRehydrated(0);
-  stabilizeArm();
-  motorTimeDegree(-15,250);
-  BackwardChunkAt40Speed(1,'R');
-  BackwardChunkAt40Speed(1);
-  sb(440,'R');
-  sb(440);
-  FowardChunkAt40Speed(1,'L');
-  sb(440);
-  placeCan1_J(10,'r','c');
-  stabilizeArm();
-  sb(440,'L');
-  FowardChunkAt40Speed(1);
-  sf(400,'R');
-  FowardChunkAt40Speed(2,'L');
-  BackwardChunkAt40Speed(4.2);
-  sb(440,'L');
-  placeCan1_J(5,'l','c');
-
-  KeepArm();
-  // STOP();
 }
 void Mission_2(){
-  spinDegree(90);
-  sb(440);
-  FowardChunkAt40Speed(4.35);
-  FowardChunkAt40Speed(1,'R');
-  sb(440);
-  pickCanRehydrated(5);
-  stabilizeArm();
-  sb(440,'R');
-  FowardChunkAt40Speed(1);
-  FowardChunkAt40Speed(4.2);
-  delay(300);
-  sf(475,'R');
-  placeCan1_J(5,'l','l');
-  stabilizeArm();
-  spinDegree(90);
-  sb(440);
-  FowardChunkAt40Speed(4.3,'R');
-  BackwardChunkAt40Speed(2);
-  sb(440,'R');
-  sb(440);
-  FowardChunkAt40Speed(1,'L');
-  placeCan1_J(10,'r','r');
 
-  KeepArm();
 }
 void Mission_3(){
-  sb(440,'R');
-  FowardChunkAt40Speed(1);
-  sf(400,'L');
-  pickCanRehydrated(5);
-  stabilizeArm();
-  sb(440,'R');
-  BackwardChunkAt40Speed(2);
-  lift(4);
-  sb(440,'R');
-  BackwardChunkAt40Speed(3);
-  sb(440,'L');
-  placeCan2_J(15);
-
-  KeepArm();
 
 }
 void Mission_4(){
-  motorTimeDegree(15,200);
-  spinDegree(90);
-  sb(440);
-  FowardChunkAt40Speed(2,'R');
-  FowardChunkAt40Speed(1,'R');
-  BackwardChunkAt40Speed(1);
-  sb(440,'L');
-  FowardChunkAt40Speed(1);
+
 }
 /* -- Archives
   BB(40,700);

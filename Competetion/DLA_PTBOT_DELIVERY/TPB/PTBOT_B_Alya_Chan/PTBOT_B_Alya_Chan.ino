@@ -98,6 +98,7 @@ void setup() {
   // setupServo();
   lift(2);
   // SetArm();
+  KeepArm();
   // swingGripper(char gripper, int degree);
 
   // xTaskCreatePinnedToCore(
@@ -148,7 +149,7 @@ void setup() {
   // servoWrite(chanal_Gripper_Right, 40);
 
 
-  KeepArm();
+  // KeepArm();
   STOP();
 
   // servoWrite(chanal_Gripper_Left, Close_Left);
