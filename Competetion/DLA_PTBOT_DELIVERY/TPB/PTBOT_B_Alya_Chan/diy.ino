@@ -51,7 +51,7 @@ void BackwardChunkAt40Speed(float chunkCount, char direction) {
 }
 void sf(float timer) {
   SetFront(25);
-  delay(10);
+  delay(100);
   BB(25, timer);
   delay(delayALL);
 }
@@ -79,7 +79,7 @@ void sfw(float timer, char direction) {
 
 void sb(float timer) {
   SetBack(25);
-  delay(10);
+  delay(100);
   FF(25, timer);
   delay(delayALL);
 }
@@ -241,13 +241,14 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
     moveToCanTime(1800);
   } else moveToCan0(CanZeroDistance);
   if (pick_height != 0) { lift(pick_height - 2); }
-  delay(150);
+  motorStop();
+  delay(300);
   // servoCloseLeft();
   // servoCloseRight();
   servoWrite(chanal_Gripper_Left, Close_Left + 30);
   servoWrite(chanal_Gripper_Right, Close_Right + 30);
   // tightenGripper();
-  delay(150);
+  delay(500);
   lift(pick_height + 2);
   delay(150);
   if (switch_lr == 1) {
@@ -272,6 +273,7 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
     delay(200);
     vTaskSuspend(switchGripperTaskHandle);
   }
+  delay(200);
   // if (pick_height != 0){
   //   lift(pick_height + 4);
   // }
@@ -296,7 +298,8 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
     moveToCanTime(1800);
   } else moveToCan0(CanZeroDistance);
   if (pick_height != 0) { lift(pick_height - 2); }
-  delay(150);
+  motorStop();
+  delay(300);
   // servoCloseLeft();
   // servoCloseRight();
   servoWrite(chanal_Gripper_Left, Close_Left + 30);
@@ -389,7 +392,7 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
   if (drop_height != 15) {
-    lift(drop_height + 3);
+    lift(drop_height + 3.5);
   } else {
     lift(drop_height + 4);
   }
@@ -420,16 +423,17 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
 
   // FF(10, MoveTimerPlace);
   motorStop();  //  delay(delayALL);
+  delay(300);
   // if (from_gripper == 'l') {
   //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // }
   // if (from_gripper == 'r') {
   //   servoWrite(chanal_Gripper_Right, Open_Right - 15);
   // }
-  lift(drop_height - 1);
-  releaseCan(from_gripper);
+  lift(drop_height + 1);
   delay(300);
-  delay(200);
+  releaseCan(from_gripper);
+  delay(500);
   BB(30, 500);
   lift(2);
   servoWrite(chanal_Swing_Left, Swing_Left);
@@ -452,7 +456,7 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
   if (drop_height != 15) {
-    lift(drop_height + 3);
+    lift(drop_height + 3.5);
   } else {
     lift(drop_height + 4);
   }
@@ -483,17 +487,17 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
 
   // FF(10, MoveTimerPlace);
   motorStop();  //  delay(delayALL);
+  delay(300);
   // if (from_gripper == 'l') {
   //   servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // }
   // if (from_gripper == 'r') {
   //   servoWrite(chanal_Gripper_Right, Open_Right - 15);
   // }
-  lift(drop_height - 1);
-  delay(300);
+  lift(drop_height  + 1);
+  delay(500);
   releaseCan(from_gripper);
   delay(300);
-  delay(200);
   BB(30, 500);
   lift(2);
   servoWrite(chanal_Swing_Left, Swing_Left);
@@ -513,8 +517,10 @@ void placeCan2_J(int drop_height, int distance) {
   bool switch_can = 0;
   servoWrite(chanal_Gripper_Left, Close_Left);
   servoWrite(chanal_Gripper_Right, Close_Right);
+  servoWrite(chanal_Swing_Left, Swing_Left);
+  servoWrite(chanal_Swing_Right, Swing_Right);
   if (drop_height != 15) {
-    lift(drop_height + 3);
+    lift(drop_height + 3.5);
   } else {
     lift(drop_height + 4);
   }
@@ -528,10 +534,10 @@ void placeCan2_J(int drop_height, int distance) {
   motorStop();  //delay(delayALL);
   // servoWrite(chanal_Gripper_Left, Open_Left - 15);
   // servoWrite(chanal_Gripper_Right, Open_Right - 15);
-  lift(drop_height - 1);
+  lift(drop_height + 1);
+  delay(500);
   releaseCan('A');
   delay(300);
-  delay(200);
   BB(30, 500);
   lift(2);
   // servoWrite(chanal_Swing_Left, Swing_Left);

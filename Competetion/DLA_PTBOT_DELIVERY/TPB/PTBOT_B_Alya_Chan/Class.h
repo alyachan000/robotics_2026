@@ -64,7 +64,7 @@ public:
   }
   void SetFront(float timer) {
     ::SetFront(25);
-    delay(10);
+    delay(100);
     BB(25, timer);
     delay(delayALL);
   }
@@ -92,7 +92,7 @@ public:
 
   void SetBack(float timer) {
     ::SetBack(25);
-    delay(10);
+    delay(100);
     FF(25, timer);
     delay(delayALL);
   }

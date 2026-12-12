@@ -12,24 +12,24 @@
 //-----------------------
 // #### SetFront (FF)
 // speed || timer
-//   25  ||  400 (+ 125 on can implementation pre-highway)
+//   25  ||  425 (+ 125 on can implementation pre-highway)
 //-----------------------
 // #### SetBack (BB)
 // speed || timer
-//   25  ||  490 (-50 on can implementation)
+//   25  ||  440 (-50 on can implementation)
 //-----------------------
 // #### Highway (FF)
 // speed || timer
-//   25  ||  2400 (BB filler)
+//   25  ||  2400 (4.5 estimated chunks)
 //-----------------------
 // #### Highway (BB)
 // speed || timer
-//   25  ||  2400
+//   25  ||  2400 (4.2 estimated cgunks)
 //-----------------------
 
 
 void Experiment(){
-  Lab_01();
+  // Lab_01();
   Lab_02();
   Lab_03();
   Lab_04();
@@ -70,7 +70,13 @@ void Lab_01(){
 
 }
 void Lab_02(){
-
+  sb(440);
+  FowardChunkAt40Speed(4.2);
+  STOP();
+  setAngleOffset();
+  current_degree = 0;
+  sf(400);
+  BackwardChunkAt40Speed(4.2);
 }
 void Lab_03(){
 

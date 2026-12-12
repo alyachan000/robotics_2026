@@ -60,7 +60,7 @@ int Swing_Right = 90;  //95  //S1 สวิงแขนขวาเพิ่ม�
                        // increasing value swing towards right, decreasing value swing toward left. 
 ////////////////////////////////////////////////////////
 int Open_Left = 30;   //S2 อ้ามือ ชุดมือจับมือซ้ายค่ามากยิ่งหุบ 35
-int Close_Left = 72;  //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า //67
+int Close_Left = 72 + 20 ; //(temporary offset via + 20) //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า //67
 ////////////////////////////////////////////////////
 int Open_Right = 40;   //S3 อ้ามือ ชุดมือจับมือขวาค่ามากยิ่งหุบ 35
 int Close_Right = 98;  //S3 หุบมือ ชุดมือจับมือขวา ค่าน้อยยิ่งอ้า //76
@@ -95,7 +95,7 @@ void setup() {
   vTaskSuspend(switchGripperTaskHandle);
   setupColorSensor();
   // setupDistanc2eSensor();
-  setupServo();
+  // setupServo();
   lift(2);
   // SetArm();
   // swingGripper(char gripper, int degree);
@@ -148,7 +148,7 @@ void setup() {
   // servoWrite(chanal_Gripper_Right, 40);
 
 
-  // KeepArm();
+  KeepArm();
   STOP();
 
   // servoWrite(chanal_Gripper_Left, Close_Left);
@@ -162,7 +162,7 @@ void setup() {
   // servoWrite(chanal_Swing_Left, swing_current_degree[0]);
   // servoWrite(chanal_Swing_Right, swing_current_degree[1]);
 
-  KeepArm();
+  // KeepArm();
   // Experiment();
   // pickCanRehydrated(5);
   // Movements.FowardChunkAt40Speed(1);
