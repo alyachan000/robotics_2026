@@ -33,10 +33,10 @@ public:
     float offsetRange = 500;
 
     FF(40, initialRange + (chunkCount - 1) * offsetRange);
-    if (direction == 'L' || direction == 'l'){
+    if (direction == 'L' || direction == 'l') {
       spinDegree(-90);
     }
-    if (direction == 'R' || direction == 'r'){
+    if (direction == 'R' || direction == 'r') {
       spinDegree(90);
     }
   }
@@ -44,7 +44,7 @@ public:
     if (chunkCount <= 0) return;
 
     float initialRange = 700;
-    float offsetRange = 500; // average between + 500 and + 500
+    float offsetRange = 500;  // average between + 500 and + 500
 
     BB(40, initialRange + (chunkCount - 1) * offsetRange);
   }
@@ -55,10 +55,10 @@ public:
     float offsetRange = 500;
 
     BB(40, initialRange + (chunkCount - 1) * offsetRange);
-    if (direction == 'L' || direction == 'l'){
+    if (direction == 'L' || direction == 'l') {
       spinDegree(-90);
     }
-    if (direction == 'R' || direction == 'r'){
+    if (direction == 'R' || direction == 'r') {
       spinDegree(90);
     }
   }
@@ -75,18 +75,18 @@ public:
     if (direction == 'R' || direction == 'r') spinDegree(90);
     delay(delayALL);
   }
-  void SetFrontWall(float timer){
+  void SetFrontWall(float timer) {
     SetWall();
     lift(4);
     SetFront(timer);
-    lift(0);
+    lift(2);
     SetArm();
   }
-  void SetFrontWall(float timer, char direction){
+  void SetFrontWall(float timer, char direction) {
     SetWall();
     lift(4);
     SetFront(timer, direction);
-    lift(0);
+    lift(2);
     SetArm();
   }
 

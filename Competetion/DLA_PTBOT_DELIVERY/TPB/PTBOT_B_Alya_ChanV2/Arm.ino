@@ -190,10 +190,11 @@ void moveToCan(int distance) {
   vTaskSuspend(sonarTaskHandle);
 }
 void moveToCan15(int distance) {
+  int weight = 15;
   vTaskResume(sonarTaskHandle);
   delay(10);
   unsigned long int timer = millis();
-  while (readSonar() > distance || millis() - timer <= 500) FF(12);
+  while (readSonar() > (distance + weight) || millis() - timer <= 500) FF(12);
   FF(10,50);
   motorStop();
   // delay(200);

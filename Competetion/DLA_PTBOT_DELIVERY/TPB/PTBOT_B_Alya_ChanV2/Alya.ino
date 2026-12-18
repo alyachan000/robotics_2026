@@ -3,7 +3,7 @@ void FowardChunkAt40Speed(float chunkCount) {
   Movements.FowardChunkAt40Speed(chunkCount);
 }
 void FowardChunkAt40Speed(float chunkCount, char direction) {
-  Movements.FowardChunkAt40Speed(chunkCount,direction);
+  Movements.FowardChunkAt40Speed(chunkCount, direction);
 }
 void BackwardChunkAt40Speed(float chunkCount) {
   Movements.BackwardChunkAt40Speed(chunkCount);
@@ -15,6 +15,18 @@ void sf(float timer) {
   Movements.SetFront(timer);
 }
 
+void foward40(float chunkCount){
+  Movements.FowardChunkAt40Speed(chunkCount);
+}
+void foward40(float chunkCount, char direction) {
+  Movements.FowardChunkAt40Speed(chunkCount, direction);
+}
+void backward40(float chunkCount) {
+  Movements.BackwardChunkAt40Speed(chunkCount);
+}
+void backward40(float chunkCount, char direction) {
+  Movements.BackwardChunkAt40Speed(chunkCount, direction);
+}
 void sf(float timer, char direction) {
   Movements.SetFront(timer, direction);
 }
@@ -34,8 +46,8 @@ void sb(float timer, char direction) {
 }
 
 void stabilizeArm() {
-  swing_current_degree[0] = Swing_Left - 23;
-  swing_current_degree[1] = Swing_Right - 23;
+  swing_current_degree[0] = Swing_Left - 25;
+  swing_current_degree[1] = Swing_Right - 25;
 
   servoWrite(chanal_Swing_Left, swing_current_degree[0]);
   servoWrite(chanal_Swing_Right, swing_current_degree[1]);
@@ -60,7 +72,7 @@ void stabilizeCan(int open) {
     servoWrite(chanal_Gripper_Left, i);
     delay(1);
   }
-  for (int i = Close_Right; i >= Close_Right - open; i--) {
+  for (int i = Close_Right; i >= Close_Right - (open + 5) ; i--) {
     servoWrite(chanal_Gripper_Right, i);
     delay(1);
   }
@@ -81,23 +93,23 @@ void stabilizeCan(int open) {
 
 void releaseCan(char gripperSide) {
   if (gripperSide == 'L' || gripperSide == 'l') {
-    for (int i = Close_Left; i >= Open_Left - 10; i--) {
+    for (int i = Close_Left; i >= Open_Left - 7; i--) {
       servoWrite(chanal_Gripper_Left, i);
       delay(6.5);
     }
     delay(delayALL);
   } else if (gripperSide == 'R' || gripperSide == 'r') {
-    for (int i = Close_Right; i >= Open_Right - 10; i--) {
+    for (int i = Close_Right; i >= Open_Right - 7; i--) {
       servoWrite(chanal_Gripper_Right, i);
       delay(6.5);
     }
     delay(delayALL);
   } else if (gripperSide == 'A' || gripperSide == 'a') {
-    for (int i = Close_Left; i >= Open_Left - 10; i--) {
+    for (int i = Close_Left; i >= Open_Left - 7; i--) {
       servoWrite(chanal_Gripper_Left, i);
       delay(3.5);
     }
-    for (int i = Close_Right; i >= Open_Right - 10; i--) {
+    for (int i = Close_Right; i >= Open_Right - 7; i--) {
       servoWrite(chanal_Gripper_Right, i);
       delay(3.5);
     }
@@ -110,6 +122,10 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   servoWrite(chanal_Gripper_Right, Open_Right - 15);
   SetArm();
   lift(pick_height);
+  if (pick_height == 0) {
+    servoWrite(chanal_Gripper_Left, Open_Left + 10);
+    servoWrite(chanal_Gripper_Right, Open_Right + 10);
+  }
   if (pick_height != 0) moveToCan(SonarDis);
   else if (pick_height == 0 && useTimer) {
     moveToCanTime(2700);
@@ -156,14 +172,67 @@ void pickCanRehydrated(int pick_height, bool switch_lr) {
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
 
-  stabilizeCan(30);
+  stabilizeCan(40);
+
+  BB(30, 525);
+}
+void pickCan1Rehydrated(int pick_height, char gripperSide, bool switch_lr) {
+  bool useTimer = 1;
+  servoWrite(chanal_Gripper_Left, Open_Left - 15);
+  servoWrite(chanal_Gripper_Right, Open_Right - 15);
+  SetArm();
+  lift(pick_height);
+  if (pick_height != 0) moveToCan(SonarDis);
+  else if (pick_height == 0 && useTimer) {
+    moveToCanTime(2700);
+  } else moveToCan0(CanZeroDistance);
+  if (pick_height != 0) { lift(pick_height - 2); }
+  motorStop();
+  delay(500);
+
+
+  delay(500);
+  lift(pick_height + 2);
+  delay(300);
+  if (switch_lr == 1) {
+    vTaskResume(switchGripperTaskHandle);
+    delay(10);
+    swingGripper('l', Swing_Left - (switch_degree + 13));
+    delay(200);
+    servoWrite(chanal_Gripper_Left, Open_Left);
+    delay(200);
+    swingGripper('l', Swing_Left - switch_degree);
+    delay(300);
+    BB(30, 400);
+    switchGripper('r', 'l');
+    delay(1200);
+    servoWrite(chanal_Gripper_Right, Open_Right);
+    swingGripper('r', Swing_Right - (switch_degree + 10));
+    lift(pick_height + 4);
+    moveToCan(SonarDis);
+    lift(pick_height + 2);
+    delay(400);
+    servoCloseRight();
+    delay(200);
+    vTaskSuspend(switchGripperTaskHandle);
+  }
+  delay(200);
+  // if (pick_height != 0){
+  //   lift(pick_height + 4);
+  // }
+  BB(30, 500);
+  lift(3);
+  servoWrite(chanal_Swing_Left, Swing_Left);
+  servoWrite(chanal_Swing_Right, Swing_Right);
+
+  stabilizeCan(40);
 
   BB(30, 525);
 }
 void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   bool useTimer = 1;
-  servoWrite(chanal_Gripper_Left, Open_Left - 15);
-  servoWrite(chanal_Gripper_Right, Open_Right - 15);
+  servoWrite(chanal_Gripper_Left, Open_Left - 10);
+  servoWrite(chanal_Gripper_Right, Open_Right - 10);
   SetArm();
   lift(pick_height);
   if (pick_height != 0) moveToCan(SonarDis);
@@ -211,7 +280,7 @@ void pickCanRehydratedOffSet(int pick_height, bool switch_lr, float offset) {
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
 
-  stabilizeCan(30);
+  stabilizeCan(40);
 
   BB(30, 525 + offset);
 }
@@ -225,8 +294,8 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   } else {
     lift(drop_height + 4);
   }
-   // Lazy fix: pauses Core 1 while liftLoop moves the lift on Core 0
-  delay(drop_height * 55 + delayALL); // ~425ms (h=5), ~700ms (h=10), ~975ms (h=15)
+  // Lazy fix: pauses Core 1 while liftLoop moves the lift on Core 0
+  delay(drop_height * 55 + delayALL);  // ~425ms (h=5), ~700ms (h=10), ~975ms (h=15)
 
   if (from_gripper == 'l' && drop_point == 'l') {
     swingGripper('l', Swing_Left + switch_degree - 20);
@@ -272,11 +341,11 @@ void placeCan1_J(int drop_height, char from_gripper, char drop_point, int distan
   servoWrite(chanal_Swing_Right, Swing_Right);
   if (from_gripper == 'l') {
     // servoWrite(chanal_Gripper_Left, Open_Left);
-    servoWrite(chanal_Gripper_Left, Open_Left + 35);
+    servoWrite(chanal_Gripper_Left, Open_Left + 55);
   }
   if (from_gripper == 'r') {
     // servoWrite(chanal_Gripper_Right, Open_Right);
-    servoWrite(chanal_Gripper_Right, Open_Right + 35);
+    servoWrite(chanal_Gripper_Right, Open_Right + 40);
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
@@ -293,7 +362,7 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
     lift(drop_height + 4);
   }
   // Lazy fix: pauses Core 1 while liftLoop moves the lift on Core 0
-  delay(drop_height * 55 + delayALL); // ~425ms (h=5), ~700ms (h=10), ~975ms (h=15)
+  delay(drop_height * 55 + delayALL);  // ~425ms (h=5), ~700ms (h=10), ~975ms (h=15)
 
   if (from_gripper == 'l' && drop_point == 'l') {
     swingGripper('l', Swing_Left + switch_degree - 20);
@@ -329,7 +398,7 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
   // if (from_gripper == 'r') {
   //   servoWrite(chanal_Gripper_Right, Open_Right - 15);
   // }
-  lift(drop_height  + 0.3);
+  lift(drop_height + 0.3);
   delay(500);
   releaseCan(from_gripper);
   delay(300);
@@ -338,10 +407,10 @@ void placeCan1Offset_J(int drop_height, char from_gripper, char drop_point, floa
   servoWrite(chanal_Swing_Left, Swing_Left);
   servoWrite(chanal_Swing_Right, Swing_Right);
   if (from_gripper == 'l') {
-    servoWrite(chanal_Gripper_Left, Open_Left + 35);
+    servoWrite(chanal_Gripper_Left, Open_Left + 55);
   }
   if (from_gripper == 'r') {
-    servoWrite(chanal_Gripper_Right, Open_Right + 35);
+    servoWrite(chanal_Gripper_Right, Open_Right + 40);
   }
   // setupServo();
   vTaskSuspend(switchGripperTaskHandle);
@@ -407,8 +476,8 @@ bool isPressedOnce(int btn) {
   static unsigned long lastTimeA = 0;
   static unsigned long lastTimeB = 0;
 
-  int &lastState = (btn == A) ? lastStateA : lastStateB;
-  unsigned long &lastTime = (btn == A) ? lastTimeA : lastTimeB;
+  int& lastState = (btn == A) ? lastStateA : lastStateB;
+  unsigned long& lastTime = (btn == A) ? lastTimeA : lastTimeB;
 
   int currentState = switchRead(btn);
   bool triggered = false;
@@ -701,4 +770,40 @@ void testCanImpl() {
   // placeCan2_J(15);
   placeCan1_J(15, 'l', 'c');
   placeCan1_J(15, 'r', 'r');
+}
+void executePath(const char* path) {
+  char buffer[128];
+  strlcpy(buffer, path, sizeof(buffer));
+  char* token = strtok(buffer, " ");
+  while (token != NULL) {
+    int len = strlen(token);
+    char firstChar = token[0];
+    char lastChar = token[len - 1];
+    // 1-LETTER COMMANDS ([Letter]) Example: "R"
+    if (len == 1) {
+      char cmd = token[0];
+      if (cmd == 'R') spinDegree(90);
+      else if (cmd == 'L') spinDegree(-90);
+    }
+    // 2-LETTER COMMANDS ([number][Letter]) Example: "3F"
+    else if (len == 2) {
+      int chunk = token[0] - '0';
+      char cmd = token[1];
+      if (chunk < 0 || chunk > 9) chunk = 0;
+
+      if (cmd == 'F') FowardChunkAt40Speed(chunk);
+      else if (cmd == 'B') BackwardChunkAt40Speed(chunk);
+    } 
+    // 3-LETTER COMMANDS ([number][letter][letter]) Example: "3FL"
+    else if (len == 3) {
+      int chunk = token[0] - '0';
+      char cmd = token[1];
+      char direction = token[2];
+      if (chunk < 0 || chunk > 9) chunk = 0;
+
+      if (cmd == 'F') FowardChunkAt40Speed(chunk, direction);
+      else if (cmd == 'B') BackwardChunkAt40Speed(chunk, direction);
+    }
+    token = strtok(NULL, " ");
+  }
 }

@@ -50,7 +50,7 @@ long delayALL = 100;
 int MoveTimerPlace; //158
 int CanZeroDistance = 30;
 int MoveCanZeroTimer = 150;
-int SonarDis = 150;
+int SonarDis = 150 + 5;
 TaskHandle_t sonarTaskHandle = NULL;
 TaskHandle_t switchGripperTaskHandle = NULL;
 
@@ -60,8 +60,8 @@ int Swing_Left = 90;   //80   //SO สวิงแขนซ้ายเพิ่
 int Swing_Right = 90;  //95  //S1 สวิงแขนขวาเพิ่มง้างออก ลด หุบเข้า
                        // increasing value swing towards right, decreasing value swing toward left. 
 ////////////////////////////////////////////////////////
-int Open_Left = 30 - 10;   //S2 อ้ามือ ชุดมือจับมือซ้ายค่ามากยิ่งหุบ 35
-int Close_Left = 72 + 20 + 10 ; //(temporary offset via + 20) //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า //67
+int Open_Left = 50;   //S2 อ้ามือ ชุดมือจับมือซ้ายค่ามากยิ่งหุบ 35
+int Close_Left = 99; //(temporary offset via + 20) //S2 หุบมือ ชุดมือจับมือซ้ายค่าน้อยยิ่งอ้า //67
 ////////////////////////////////////////////////////
 int Open_Right = 40;   //S3 อ้ามือ ชุดมือจับมือขวาค่ามากยิ่งหุบ 35
 int Close_Right = 98;  //S3 หุบมือ ชุดมือจับมือขวา ค่าน้อยยิ่งอ้า //76
@@ -151,8 +151,8 @@ void setup() {
 
 
   // KeepArm();
-  STOP();
-  lift(2);
+  // STOP();
+  // lift(2);
 
   // servoWrite(chanal_Gripper_Left, Close_Left);
   // STOP();
@@ -171,7 +171,7 @@ void setup() {
   // Movements.FowardChunkAt40Speed(1);
   
   
-  Operation();
+  // Operation();
   
   // set_close_open();
   // testCanImpl();
@@ -191,71 +191,12 @@ void setup() {
 }
 
 void loop() {
-  // STOP();
+  STOP();
   setAngleOffset();
   current_degree = 0;
-  // FullMap();
 
-  // FF(40,720);STOP();
-  // FF(40,720+510);STOP();
-  // BB(40,300);STOP();
+  Operation();
 
-  // Menu();
-  // Can1();
-  // Block1_1();
-  // Block1_2();
-  // Block2_1();
-  // Block2_2();
-  // Block3_1();
-  // Block3_2();
-  // BlockCK();
-  // BlockFinish();
-  // CanSwap();
-
-  // FF(60,520);
-  //Test Switch
-  // vTaskResume(switchGripperTaskHandle);
-  // switchGripper('r', 'l');
-  // vTaskSuspend(switchGripperTaskHandle);
-
-  //Test SetBack
-  // SetBack(25,400);
-  // STOP();
-  // SetFront(25,400);
-  
-  //Test Grip
-  // SetBack(25,400, 'L');
-  // autoPickCan(5);
-  // SetBack(25,350,'R'); //Set Middle
-  // SetBack(25);
-  // autoPlaceCan(10);
-  // lift(2);
-  // STOP();
-  // SetBack(25,400, 'R');
-  // autoPickCan(5);
-  // SetBack(25,400,'L');
-  // SetBack(25,400);
-  // autoPlaceCan(5);
-
-  //Test ReadColor 
-  // readColor('r');
-  // readColor('l');
-  // delay(300);
-  
-  // Can1();        // ออกจากจุดสตาร์ท ไปหยิบกระป๋อง และไปวางกระป๋องที่ 1
-  // Can1_1();
-  // CanCK1();
-  // Can2_1();        // ไปวางกระป๋องที่ 2
-  // Can2_2();        // ไปวางกระป๋องที่ 2
-  // Can3_1();        // ไปหยิบกระป๋อง และไปวางกระป๋องที่ 3
-  // Can3_2();        // ไปหยิบกระป๋อง และไปวางกระป๋องที่ 3
-  // Can3_3();        // ไปหยิบกระป๋อง และไปวางกระป๋องที่ 3
-  // CanFinal();
-  
-  // Can4();        // ไปวางกระป๋องที่ 4
-  // Can5();        // ไปหยิบกระป๋อง และไปวางกระป๋องที่ 5
-  // Can6();        // ไปวางกระป๋องที่ 6
-  // EndMission();  // เสร็จแล้ววิ่งไปจุดจบ
-
-  // lift(0);
+  KeepArm();
+  lift(0);
 }
